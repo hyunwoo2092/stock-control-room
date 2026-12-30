@@ -48,7 +48,7 @@ footer{color:#94a3b8;font-size:13px;padding:24px 0 40px}
 </style></head><body><div class="wrap">
 <header>
 <h1>📡 주식 관제실</h1>
-<p class="sub">데이터 기준일 <b>2026-12-30 종가</b> · 출처 네이버 증권 / 인포스탁데일리 [1230마감체크] · 실시간 시세 아님 (GitHub Actions 갱신 방법은 파일 상단 주석 참고)</p>
+<p class="sub">데이터 기준일 <b id="data-asof">2026-12-30 종가</b> · 출처 네이버 증권 / 인포스탁데일리 [1230마감체크] · 실시간 시세 아님 (GitHub Actions 갱신 방법은 파일 상단 주석 참고)</p>
 <div class="indices">
 <div class="index"><div class="sub">코스피</div><div class="v">5,177.80</div><div class="down"><b>-1.16%</b></div></div>
 <div class="index"><div class="sub">코스닥</div><div class="v">779.11</div><div class="up"><b>+2.27%</b></div></div>
@@ -1239,4 +1239,37 @@ document.getElementById('q').addEventListener('input',function(){
   });
   if(q)document.querySelectorAll('details').forEach(function(d){d.open=true});
 });
+</script>
+<script>
+// data.json(GitHub Actions가 평일 장 마감 뒤 갱신)이 있으면 가격 표시를 최신 종가로 교체
+fetch('data.json',{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){
+  if(!d||!d.prices)return;
+  var fmt=function(n){return n.toLocaleString('ko-KR')};
+  var pct=function(v){return (v>0?'+':'')+v.toFixed(2)+'%'};
+  var cls=function(v){return v>0?'up':(v<0?'down':'')};
+  document.querySelectorAll('[data-search]').forEach(function(el){
+    var m=el.dataset.search.match(/\b([0-9A-Z]{6})\b/); if(!m)return;
+    var q=d.prices[m[1]]; if(!q)return;
+    if(el.tagName==='ARTICLE'){
+      var pr=el.querySelector('.price'), ch=el.querySelector('.chg');
+      if(pr)pr.innerHTML=fmt(q.close)+'<span class="won">원</span>';
+      if(ch){ch.textContent=pct(q.changePct);ch.className='chg '+cls(q.changePct);}
+    }else if(el.tagName==='TR'){
+      var td=el.querySelectorAll('td');
+      if(td.length===9){ // 테마 레이더: 현재가 / 등락률 셀
+        td[2].textContent=fmt(q.close)+'원';
+        td[3].textContent=pct(q.changePct); td[3].className='num '+cls(q.changePct);
+      }else if(td.length===8){ // 급등·120선: 현재가 셀 + 기준일 대비 재계산
+        td[2].innerHTML=fmt(q.close)+'원<br><span class="'+cls(q.changePct)+'">'+pct(q.changePct)+'</span>';
+        var bm=td[1].textContent.match(/([\d,]+)원/);
+        if(bm){var base=parseFloat(bm[1].replace(/,/g,''));
+          if(base>0){var vs=(q.close/base-1)*100;
+            td[3].textContent=(vs>0?'+':'')+vs.toFixed(1)+'%';
+            td[3].className='num big '+cls(vs);}}
+      }
+    }
+  });
+  var a=document.getElementById('data-asof');
+  if(a&&d.asOf)a.textContent=d.asOf+' 종가';
+}).catch(function(){/* data.json 없으면 정적 값 유지 */});
 </script></body></html>

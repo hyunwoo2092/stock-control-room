@@ -1,0 +1,570 @@
+{
+ "asOf": "2026-12-30",
+ "source": "네이버 증권 fchart 일봉",
+ "prices": {
+  "000250": {
+   "close": 259000,
+   "changePct": 11.16
+  },
+  "000370": {
+   "close": 7730,
+   "changePct": -0.9
+  },
+  "000500": {
+   "close": 233000,
+   "changePct": 0.22
+  },
+  "0007C0": {
+   "close": 19400,
+   "changePct": 14.45
+  },
+  "001040": {
+   "close": 124500,
+   "changePct": -0.08
+  },
+  "0012G0": {
+   "close": 17930,
+   "changePct": 8.93
+  },
+  "001450": {
+   "close": 44350,
+   "changePct": -0.34
+  },
+  "0015M0": {
+   "close": 13510,
+   "changePct": 14.98
+  },
+  "0015S0": {
+   "close": 15410,
+   "changePct": 19.74
+  },
+  "001940": {
+   "close": 26250,
+   "changePct": -0.19
+  },
+  "002320": {
+   "close": 19530,
+   "changePct": -0.1
+  },
+  "003160": {
+   "close": 28150,
+   "changePct": -2.76
+  },
+  "003380": {
+   "close": 12540,
+   "changePct": 4.67
+  },
+  "003490": {
+   "close": 29700,
+   "changePct": -0.17
+  },
+  "0035S0": {
+   "close": 29650,
+   "changePct": 8.61
+  },
+  "003670": {
+   "close": 185100,
+   "changePct": 4.05
+  },
+  "006110": {
+   "close": 63500,
+   "changePct": 7.26
+  },
+  "006400": {
+   "close": 472000,
+   "changePct": 1.07
+  },
+  "007810": {
+   "close": 70700,
+   "changePct": -1.67
+  },
+  "0091L0": {
+   "close": 115300,
+   "changePct": 2.4
+  },
+  "009420": {
+   "close": 62500,
+   "changePct": 1.13
+  },
+  "009830": {
+   "close": 27200,
+   "changePct": -0.55
+  },
+  "010060": {
+   "close": 234000,
+   "changePct": -0.21
+  },
+  "011390": {
+   "close": 53100,
+   "changePct": 18.53
+  },
+  "012030": {
+   "close": 2485,
+   "changePct": 3.33
+  },
+  "0120G0": {
+   "close": 61300,
+   "changePct": 0.82
+  },
+  "0126Z0": {
+   "close": 490000,
+   "changePct": 7.57
+  },
+  "0147B0": {
+   "close": 23100,
+   "changePct": 21.01
+  },
+  "0158J0": {
+   "close": 50100,
+   "changePct": 29.79
+  },
+  "0161M0": {
+   "close": 7420,
+   "changePct": 23.67
+  },
+  "017900": {
+   "close": 6670,
+   "changePct": 0.0
+  },
+  "018880": {
+   "close": 3890,
+   "changePct": -1.52
+  },
+  "020150": {
+   "close": 51000,
+   "changePct": 4.83
+  },
+  "0220W0": {
+   "close": 6740,
+   "changePct": -0.3
+  },
+  "022100": {
+   "close": 24350,
+   "changePct": 1.04
+  },
+  "025770": {
+   "close": 10040,
+   "changePct": 3.08
+  },
+  "026910": {
+   "close": 920,
+   "changePct": 29.94
+  },
+  "028670": {
+   "close": 5860,
+   "changePct": 9.74
+  },
+  "030530": {
+   "close": 29650,
+   "changePct": -0.67
+  },
+  "031980": {
+   "close": 152500,
+   "changePct": -0.46
+  },
+  "033100": {
+   "close": 39400,
+   "changePct": 2.47
+  },
+  "033340": {
+   "close": 3155,
+   "changePct": 19.73
+  },
+  "033790": {
+   "close": 6850,
+   "changePct": 1.63
+  },
+  "035900": {
+   "close": 52800,
+   "changePct": 8.75
+  },
+  "036540": {
+   "close": 9270,
+   "changePct": -3.13
+  },
+  "039130": {
+   "close": 29050,
+   "changePct": 0.87
+  },
+  "043260": {
+   "close": 18280,
+   "changePct": 1.27
+  },
+  "050890": {
+   "close": 11230,
+   "changePct": 1.17
+  },
+  "053030": {
+   "close": 11490,
+   "changePct": 30.72
+  },
+  "054090": {
+   "close": 650,
+   "changePct": -5.93
+  },
+  "054920": {
+   "close": 8480,
+   "changePct": 23.62
+  },
+  "057680": {
+   "close": 1730,
+   "changePct": 14.42
+  },
+  "058610": {
+   "close": 111900,
+   "changePct": 0.0
+  },
+  "058970": {
+   "close": 20650,
+   "changePct": 22.48
+  },
+  "059090": {
+   "close": 20400,
+   "changePct": -1.92
+  },
+  "060230": {
+   "close": 803,
+   "changePct": 29.94
+  },
+  "060720": {
+   "close": 21150,
+   "changePct": 1.2
+  },
+  "064400": {
+   "close": 107200,
+   "changePct": 3.88
+  },
+  "065350": {
+   "close": 36500,
+   "changePct": 1.53
+  },
+  "074600": {
+   "close": 23800,
+   "changePct": -0.83
+  },
+  "078600": {
+   "close": 120400,
+   "changePct": 5.43
+  },
+  "079370": {
+   "close": 11430,
+   "changePct": -0.7
+  },
+  "079900": {
+   "close": 37550,
+   "changePct": 0.81
+  },
+  "079940": {
+   "close": 49900,
+   "changePct": 0.4
+  },
+  "082270": {
+   "close": 9010,
+   "changePct": 3.44
+  },
+  "083450": {
+   "close": 42600,
+   "changePct": -0.35
+  },
+  "085660": {
+   "close": 9330,
+   "changePct": 5.9
+  },
+  "086040": {
+   "close": 6000,
+   "changePct": 23.84
+  },
+  "087010": {
+   "close": 116000,
+   "changePct": 1.93
+  },
+  "088280": {
+   "close": 5360,
+   "changePct": 6.99
+  },
+  "089860": {
+   "close": 58300,
+   "changePct": 0.0
+  },
+  "089890": {
+   "close": 29050,
+   "changePct": 2.11
+  },
+  "093320": {
+   "close": 176800,
+   "changePct": 0.0
+  },
+  "095500": {
+   "close": 7110,
+   "changePct": 17.13
+  },
+  "100790": {
+   "close": 26900,
+   "changePct": 9.57
+  },
+  "104700": {
+   "close": 10730,
+   "changePct": -0.92
+  },
+  "106190": {
+   "close": 8540,
+   "changePct": 16.03
+  },
+  "108490": {
+   "close": 289000,
+   "changePct": -0.52
+  },
+  "114190": {
+   "close": 10490,
+   "changePct": 29.67
+  },
+  "123840": {
+   "close": 3565,
+   "changePct": 29.87
+  },
+  "126340": {
+   "close": 103700,
+   "changePct": -0.38
+  },
+  "136540": {
+   "close": 22250,
+   "changePct": 1.6
+  },
+  "140410": {
+   "close": 80200,
+   "changePct": -2.08
+  },
+  "144960": {
+   "close": 9420,
+   "changePct": 0.43
+  },
+  "159010": {
+   "close": 25100,
+   "changePct": -3.65
+  },
+  "171090": {
+   "close": 73000,
+   "changePct": -3.44
+  },
+  "178320": {
+   "close": 38000,
+   "changePct": 8.11
+  },
+  "179880": {
+   "close": 10180,
+   "changePct": -1.36
+  },
+  "180640": {
+   "close": 165000,
+   "changePct": -1.02
+  },
+  "195940": {
+   "close": 45450,
+   "changePct": 3.65
+  },
+  "208640": {
+   "close": 3675,
+   "changePct": 16.11
+  },
+  "219130": {
+   "close": 72000,
+   "changePct": -0.14
+  },
+  "232140": {
+   "close": 16300,
+   "changePct": 0.99
+  },
+  "234340": {
+   "close": 21500,
+   "changePct": 1.9
+  },
+  "247540": {
+   "close": 114200,
+   "changePct": 8.97
+  },
+  "252990": {
+   "close": 12400,
+   "changePct": 1.31
+  },
+  "253590": {
+   "close": 12690,
+   "changePct": -2.01
+  },
+  "263860": {
+   "close": 94300,
+   "changePct": 21.68
+  },
+  "266690": {
+   "close": 6820,
+   "changePct": -2.57
+  },
+  "272210": {
+   "close": 81100,
+   "changePct": 2.53
+  },
+  "272450": {
+   "close": 7400,
+   "changePct": 0.68
+  },
+  "273940": {
+   "close": 11880,
+   "changePct": 8.0
+  },
+  "277810": {
+   "close": 559000,
+   "changePct": 3.14
+  },
+  "281740": {
+   "close": 13730,
+   "changePct": 2.62
+  },
+  "288620": {
+   "close": 3030,
+   "changePct": 22.67
+  },
+  "290560": {
+   "close": 3785,
+   "changePct": 29.85
+  },
+  "295310": {
+   "close": 90700,
+   "changePct": 2.14
+  },
+  "298690": {
+   "close": 1918,
+   "changePct": -1.49
+  },
+  "311690": {
+   "close": 4260,
+   "changePct": 13.0
+  },
+  "317330": {
+   "close": 10020,
+   "changePct": 6.14
+  },
+  "322000": {
+   "close": 112900,
+   "changePct": 1.99
+  },
+  "323280": {
+   "close": 51800,
+   "changePct": 6.47
+  },
+  "327260": {
+   "close": 40750,
+   "changePct": 1.75
+  },
+  "331740": {
+   "close": 9970,
+   "changePct": 19.12
+  },
+  "338220": {
+   "close": 10380,
+   "changePct": 26.43
+  },
+  "347700": {
+   "close": 31600,
+   "changePct": 0.16
+  },
+  "352820": {
+   "close": 190200,
+   "changePct": 7.95
+  },
+  "353190": {
+   "close": 1744,
+   "changePct": 7.65
+  },
+  "354320": {
+   "close": 69300,
+   "changePct": -0.86
+  },
+  "355690": {
+   "close": 6970,
+   "changePct": 14.08
+  },
+  "356680": {
+   "close": 26700,
+   "changePct": -3.78
+  },
+  "356860": {
+   "close": 45100,
+   "changePct": -0.11
+  },
+  "358570": {
+   "close": 11880,
+   "changePct": 1.89
+  },
+  "359090": {
+   "close": 4115,
+   "changePct": 22.47
+  },
+  "360350": {
+   "close": 8830,
+   "changePct": 19.32
+  },
+  "376300": {
+   "close": 21300,
+   "changePct": 6.23
+  },
+  "393890": {
+   "close": 4110,
+   "changePct": 6.48
+  },
+  "396270": {
+   "close": 1835,
+   "changePct": 3.09
+  },
+  "405000": {
+   "close": 2610,
+   "changePct": -8.9
+  },
+  "425420": {
+   "close": 58300,
+   "changePct": -1.02
+  },
+  "434480": {
+   "close": 4225,
+   "changePct": 20.37
+  },
+  "450080": {
+   "close": 39700,
+   "changePct": 17.8
+  },
+  "457190": {
+   "close": 91000,
+   "changePct": 1.11
+  },
+  "466100": {
+   "close": 29300,
+   "changePct": -1.51
+  },
+  "476830": {
+   "close": 37350,
+   "changePct": 14.05
+  },
+  "478340": {
+   "close": 10330,
+   "changePct": -0.19
+  },
+  "480200": {
+   "close": 18500,
+   "changePct": 23.33
+  },
+  "486990": {
+   "close": 23200,
+   "changePct": -1.07
+  },
+  "493330": {
+   "close": 12960,
+   "changePct": 7.02
+  },
+  "493410": {
+   "close": 6460,
+   "changePct": 0.94
+  },
+  "950200": {
+   "close": 8740,
+   "changePct": 29.87
+  }
+ }
+}
