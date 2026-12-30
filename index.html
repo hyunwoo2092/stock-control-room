@@ -1,0 +1,1242 @@
+<!DOCTYPE html>
+<!--
+  주식 관제실 — 단일 HTML 파일 (GitHub Pages 업로드용)
+  데이터 기준일: 2026-12-30 종가 / 출처: 네이버 증권, 인포스탁데일리 [1230마감체크]
+  주의: 네이버 API는 CORS 정책으로 브라우저에서 직접 호출이 막혀 있어 이 파일은 실시간 시세를 받지 않습니다.
+  매일 자동 갱신하려면 GitHub Actions를 쓰세요:
+    1) 저장소에 데이터 수집 스크립트(예: scripts/update.py — 네이버 fchart 일봉 수집 후 이 HTML의 데이터 구간 교체)를 둡니다.
+    2) .github/workflows/update.yml 에 schedule(cron: 평일 장 마감 뒤, 예 "45 7 * * 1-5" UTC = 16:45 KST)과
+       actions/checkout → python scripts/update.py → git commit/push 단계를 넣습니다.
+    3) Settings → Pages에서 브랜치를 선택하면 push될 때마다 사이트가 갱신됩니다.
+  매수·매도 판단은 포함하지 않습니다.
+-->
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>주식 관제실 · 2026-12-30 종가</title>
+<style>
+*{box-sizing:border-box} html{scroll-behavior:smooth}
+body{margin:0;background:#070b12;color:#f1f5f9;font-family:-apple-system,"Segoe UI","Malgun Gothic",sans-serif;line-height:1.45}
+a{color:#38bdf8} .wrap{max-width:1440px;margin:0 auto;padding:16px}
+header{background:linear-gradient(135deg,#111c30,#1e1b4b);border:1px solid #334155;border-radius:18px;padding:22px}
+h1{margin:0;font-size:clamp(28px,5vw,44px);letter-spacing:-.02em}
+.sub{color:#94a3b8;font-size:13px} .code{color:#7dd3fc;font-size:12px;font-weight:600}
+.indices{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:16px 0}
+.index{background:#0f172a;border:1px solid #334155;border-radius:14px;padding:14px}
+.index .v{font-size:32px;font-weight:800} .up{color:#ff4d4f} .down{color:#4da3ff} .flat{color:#cbd5e1}
+.hot{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.hot div{background:rgba(255,255,255,.06);border-left:5px solid #ffb020;border-radius:10px;padding:12px}
+.hot b{font-size:17px}
+nav{position:sticky;top:0;z-index:5;background:rgba(7,11,18,.94);padding:10px 0;display:flex;gap:8px;flex-wrap:wrap}
+nav a{background:#1e293b;color:#e2e8f0;text-decoration:none;padding:8px 14px;border-radius:999px;font-weight:700;font-size:14px}
+input[type=search]{flex:1;min-width:160px;background:#0f172a;border:1px solid #475569;color:#fff;border-radius:999px;padding:9px 16px;font-size:15px}
+section{margin:28px 0} h2{font-size:clamp(22px,4vw,30px);margin:0 0 6px}
+.board{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.col h3{border-bottom:4px solid var(--c);padding-bottom:6px;font-size:20px} .col h3 span{color:var(--c)}
+.cards{display:grid;gap:10px} .stock{background:#101827;border:1px solid #2b3a52;border-radius:14px;padding:14px}
+.sname{font-size:18px;font-weight:800} .price{font-size:30px;font-weight:900;letter-spacing:-.02em} .won{font-size:15px;color:#94a3b8}
+.chg{font-size:19px;font-weight:800} .meta{color:#a8b6c8;font-size:13px;margin-top:6px}
+.tblwrap{overflow-x:auto;border:1px solid #2b3a52;border-radius:14px;background:#0d1524}
+table{border-collapse:collapse;width:100%;min-width:760px} th,td{padding:10px 12px;border-bottom:1px solid #1e293b;text-align:left;vertical-align:top}
+th{background:#16233a;color:#cbd5e1;font-size:13px;white-space:nowrap} .num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.big{font-size:19px;font-weight:900} details{margin:12px 0} summary{cursor:pointer;font-size:19px;font-weight:800;padding:10px 4px}
+summary span{color:#ffb020} .badge{padding:3px 10px;border-radius:999px;font-weight:800;font-size:13px;white-space:nowrap}
+.good{background:#052e22;color:#34d399} .bad{background:#3b1113;color:#fca5a5} .excluded-row{opacity:.62}
+.credits{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.credit{background:#2a1408;border:1px solid #9a3412;border-radius:14px;padding:16px} .credit-amt{font-size:26px;font-weight:900;color:#fb923c}
+footer{color:#94a3b8;font-size:13px;padding:24px 0 40px}
+@media(max-width:640px){.wrap{padding:10px}header{padding:16px}.price{font-size:26px}table{min-width:680px}}
+</style></head><body><div class="wrap">
+<header>
+<h1>📡 주식 관제실</h1>
+<p class="sub">데이터 기준일 <b>2026-12-30 종가</b> · 출처 네이버 증권 / 인포스탁데일리 [1230마감체크] · 실시간 시세 아님 (GitHub Actions 갱신 방법은 파일 상단 주석 참고)</p>
+<div class="indices">
+<div class="index"><div class="sub">코스피</div><div class="v">5,177.80</div><div class="down"><b>-1.16%</b></div></div>
+<div class="index"><div class="sub">코스닥</div><div class="v">779.11</div><div class="up"><b>+2.27%</b></div></div>
+<div class="index"><div class="sub">눌림 대기</div><div class="v">쏠리드</div><div class="sub">진입 검토 종목 없음</div></div>
+<div class="index"><div class="sub">급등 추적</div><div class="v">117종목</div><div class="sub">기준일 대비 상승 27종목</div></div>
+</div>
+<h2 style="font-size:20px">🔥 2026-12-30 마감 강한 테마</h2>
+<div class="hot">
+<div><b>보안주(정보)·양자암호</b><br>파라택시스이더리움 +29.85% · 한컴위드 +24.01% · 모니터랩 +21.87% · 지니언스 +17.94% 재급등</div>
+<div><b>제약/바이오</b><br>바이넥스 +29.98% · 삼천당제약 +12.02% · 프레스티지바이오로직스 +10.41% · 삼성바이오로직스 +8.45%</div>
+<div><b>2차전지 (월봉 패스)</b><br>강원에너지 +29.99% · 에코프로머티 +18.42% · 에코프로비엠 +9.96% — 직전 완성 월봉 하락추세라 추적 제외</div>
+<div><b>해운</b><br>팬오션 +10.13% · 대한해운 +4.29% · HMM +4.22%</div>
+<div><b>엔터</b><br>JYP Ent. +9.67% · 와이지엔터테인먼트 +6.78% · 에스엠 +6.48%</div>
+</div></header>
+<nav><a href="#board">종목 벽면</a><a href="#themes">테마 레이더</a><a href="#bigdays">급등 추적</a><a href="#breakouts">120선 재돌파</a><a href="#credit">신용 경고등</a>
+<input type="search" id="q" placeholder="종목명·코드 검색"></nav>
+
+<section id="board"><h2>🧱 종목 벽면</h2><p class="sub">바닥눌림 분류 · 2026-12-30 종가 · 월봉은 직전 완성 월봉(2026-11) 기준</p>
+<div class="board"><div class="col"><h3 style="--c:#ffb020">눌림 대기 <span>1</span></h3><div class="cards"><article class="stock" data-search="쏠리드 050890">
+<div class="sname">쏠리드 <span class="code">050890</span></div>
+<div class="price">11,230<span class="won">원</span></div>
+<div class="chg up">+1.08%</div>
+<div class="meta">이평 4:0 · 20일선 10,363 · 거래량 0.83배<br>월봉 지지 · 실적 근거 미확인이라 진입 검토 아님</div></article></div></div><div class="col"><h3 style="--c:#38bdf8">관심 <span>9</span></h3><div class="cards"><article class="stock" data-search="포스코DX 022100">
+<div class="sname">포스코DX <span class="code">022100</span></div>
+<div class="price">24,350<span class="won">원</span></div>
+<div class="chg up">+0.83%</div>
+<div class="meta">이평 4:0 · 20일선 24,335 · 거래량 0.60배<br>월봉 상승 · 실적 반전 확인 전 보류</div></article><article class="stock" data-search="신성델타테크 065350">
+<div class="sname">신성델타테크 <span class="code">065350</span></div>
+<div class="price">36,500<span class="won">원</span></div>
+<div class="chg up">+1.25%</div>
+<div class="meta">이평 3:0 · 20일선 36,698 · 거래량 0.40배<br>월봉 상승 · 20일선 아래</div></article><article class="stock" data-search="헥토파이낸셜 234340">
+<div class="sname">헥토파이낸셜 <span class="code">234340</span></div>
+<div class="price">21,500<span class="won">원</span></div>
+<div class="chg up">+1.65%</div>
+<div class="meta">이평 2:2 · 20일선 21,623 · 거래량 0.26배<br>월봉 상승 · 20일선 아래</div></article><article class="stock" data-search="레이크머티리얼즈 281740">
+<div class="sname">레이크머티리얼즈 <span class="code">281740</span></div>
+<div class="price">13,730<span class="won">원</span></div>
+<div class="chg up">+2.69%</div>
+<div class="meta">이평 3:0 · 20일선 12,971 · 거래량 0.57배<br>월봉 지지 · 20일선 지지 재확인이 조건</div></article><article class="stock" data-search="LG씨엔에스 064400">
+<div class="sname">LG씨엔에스 <span class="code">064400</span></div>
+<div class="price">107,200<span class="won">원</span></div>
+<div class="chg up">+4.28%</div>
+<div class="meta">이평 4:0 · 20일선 94,765 · 거래량 0.84배<br>월봉 지지 · 20일선 이격 과열</div></article><article class="stock" data-search="에스피지 058610">
+<div class="sname">에스피지 <span class="code">058610</span></div>
+<div class="price">111,900<span class="won">원</span></div>
+<div class="chg up">+0.18%</div>
+<div class="meta">이평 4:0 · 20일선 105,620 · 거래량 0.59배<br>월봉 상승 · 실적 근거 부족</div></article><article class="stock" data-search="이수스페셜티케미컬 457190">
+<div class="sname">이수스페셜티케미컬 <span class="code">457190</span></div>
+<div class="price">91,000<span class="won">원</span></div>
+<div class="chg up">+0.55%</div>
+<div class="meta">이평 4:0 · 20일선 86,285 · 거래량 0.50배<br>월봉 상승 · 황화리튬 매출 미발생</div></article><article class="stock" data-search="HK이노엔 195940">
+<div class="sname">HK이노엔 <span class="code">195940</span></div>
+<div class="price">45,450<span class="won">원</span></div>
+<div class="chg up">+3.53%</div>
+<div class="meta">이평 4:0 · 20일선 41,923 · 거래량 0.84배<br>월봉 상승</div></article><article class="stock" data-search="하림지주 003380">
+<div class="sname">하림지주 <span class="code">003380</span></div>
+<div class="price">12,540<span class="won">원</span></div>
+<div class="chg up">+3.98%</div>
+<div class="meta">이평 4:0 · 20일선 12,295 · 거래량 0.57배<br>월봉 상승</div></article></div></div><div class="col"><h3 style="--c:#a78bfa">거래량 발생 <span>6</span></h3><div class="cards"><article class="stock" data-search="한화손해보험 000370">
+<div class="sname">한화손해보험 <span class="code">000370</span></div>
+<div class="price">7,730<span class="won">원</span></div>
+<div class="chg down">-1.28%</div>
+<div class="meta">이평 4:0 · 20일선 7,079 · 거래량 0.63배<br>월봉 지지</div></article><article class="stock" data-search="현대해상 001450">
+<div class="sname">현대해상 <span class="code">001450</span></div>
+<div class="price">44,350<span class="won">원</span></div>
+<div class="chg down">-0.22%</div>
+<div class="meta">이평 2:2 · 20일선 40,930 · 거래량 0.32배<br>월봉 지지 · 거래량 급감</div></article><article class="stock" data-search="차바이오텍 085660">
+<div class="sname">차바이오텍 <span class="code">085660</span></div>
+<div class="price">9,330<span class="won">원</span></div>
+<div class="chg up">+6.39%</div>
+<div class="meta">이평 3:1 · 20일선 8,206 · 거래량 1.95배<br>월봉 지지</div></article><article class="stock" data-search="삼성에피스홀딩스 0126Z0">
+<div class="sname">삼성에피스홀딩스 <span class="code">0126Z0</span></div>
+<div class="price">490,000<span class="won">원</span></div>
+<div class="chg up">+7.93%</div>
+<div class="meta">이평 4:0 · 20일선 390,275 · 거래량 3.31배<br>월봉 판정 불가 · 신규상장 월봉 판정 불가</div></article><article class="stock" data-search="삼양바이오팜 0120G0">
+<div class="sname">삼양바이오팜 <span class="code">0120G0</span></div>
+<div class="price">61,300<span class="won">원</span></div>
+<div class="chg up">+0.82%</div>
+<div class="meta">이평 4:0 · 20일선 52,303 · 거래량 0.62배<br>월봉 지지 · 20일선 이격 큼</div></article><article class="stock" data-search="메지온 140410">
+<div class="sname">메지온 <span class="code">140410</span></div>
+<div class="price">80,200<span class="won">원</span></div>
+<div class="chg down">-2.08%</div>
+<div class="meta">이평 4:0 · 20일선 67,265 · 거래량 1.09배<br>월봉 상승 · 바이오·실적 근거 미확인</div></article></div></div><div class="col"><h3 style="--c:#64748b">제외 <span>6</span></h3><div class="cards"><article class="stock" data-search="한국정보통신 025770">
+<div class="sname">한국정보통신 <span class="code">025770</span></div>
+<div class="price">10,040<span class="won">원</span></div>
+<div class="chg up">+3.51%</div>
+<div class="meta">이평 3:1 · 20일선 10,046 · 거래량 0.21배<br>월봉 상승 · 고점 추격 구간</div></article><article class="stock" data-search="CJ 001040">
+<div class="sname">CJ <span class="code">001040</span></div>
+<div class="price">124,500<span class="won">원</span></div>
+<div class="chg flat">+0.00%</div>
+<div class="meta">이평 1:3 · 20일선 128,680 · 거래량 0.40배<br>월봉 지지</div></article><article class="stock" data-search="한온시스템 018880">
+<div class="sname">한온시스템 <span class="code">018880</span></div>
+<div class="price">3,890<span class="won">원</span></div>
+<div class="chg down">-1.39%</div>
+<div class="meta">이평 2:0 · 20일선 3,679 · 거래량 0.49배<br>월봉 하락추세 패스 · 당월 전환 시도 중(미확정)</div></article><article class="stock" data-search="제룡전기 033100">
+<div class="sname">제룡전기 <span class="code">033100</span></div>
+<div class="price">39,400<span class="won">원</span></div>
+<div class="chg up">+2.20%</div>
+<div class="meta">이평 1:2 · 20일선 39,078 · 거래량 0.67배<br>월봉 하락추세 패스 · 실적 문제</div></article><article class="stock" data-search="KH바텍 060720">
+<div class="sname">KH바텍 <span class="code">060720</span></div>
+<div class="price">21,150<span class="won">원</span></div>
+<div class="chg up">+1.93%</div>
+<div class="meta">이평 4:0 · 20일선 17,081 · 거래량 1.13배<br>월봉 상승 · 실적 훼손</div></article><article class="stock" data-search="OCI홀딩스 010060">
+<div class="sname">OCI홀딩스 <span class="code">010060</span></div>
+<div class="price">234,000<span class="won">원</span></div>
+<div class="chg flat">+0.00%</div>
+<div class="meta">이평 3:0 · 20일선 192,390 · 거래량 1.33배<br>월봉 하락추세 패스 · 당월 전환 시도 중(미확정)</div></article></div></div></div></section>
+
+<section id="themes"><h2>🛰 테마 레이더</h2><p class="sub">대장주 급등 후 거래량 급감·횡보 추적 · 횡보일은 급등 후 경과 거래일(주말·휴장일 제외)</p>
+<div class="tblwrap"><table><thead><tr><th>테마</th><th>대장주</th><th>종가</th><th>등락률</th><th>급등일</th><th>거래량비율</th><th>고점 대비</th><th>급등 후</th><th>월봉</th></tr></thead>
+<tbody><tr data-search="보안 엔키화이트햇 0091L0"><td><b>보안</b><br><span class="sub">상승 지속</span></td>
+<td>엔키화이트햇<br><span class="code">0091L0</span></td><td class="num">115,300원</td>
+<td class="num up">+5.30%</td><td>2026-12-17<br><span class="sub">+23.1%</span></td>
+<td class="num">0.38배</td><td class="num down">-8.2%</td>
+<td class="num">8거래일</td><td>판정 불가(신규상장)</td></tr><tr data-search="반도체 후공정 OSAT SFA반도체 036540"><td><b>반도체 후공정 OSAT</b><br><span class="sub">거래량 급감·횡보</span></td>
+<td>SFA반도체<br><span class="code">036540</span></td><td class="num">9,270원</td>
+<td class="num down">-2.93%</td><td>2026-12-16<br><span class="sub">+17.8%</span></td>
+<td class="num">0.13배</td><td class="num down">-8.1%</td>
+<td class="num">9거래일</td><td>상승</td></tr><tr data-search="온디바이스 AI 넥스트칩 396270"><td><b>온디바이스 AI</b><br><span class="sub">추적 패스 유지</span></td>
+<td>넥스트칩<br><span class="code">396270</span></td><td class="num">1,835원</td>
+<td class="num up">+3.15%</td><td>2026-12-16<br><span class="sub">+29.3%</span></td>
+<td class="num">0.04배</td><td class="num down">-7.5%</td>
+<td class="num">9거래일</td><td>하락추세 패스</td></tr><tr data-search="반도체 장비 후공정 디아이 003160"><td><b>반도체 장비 후공정</b><br><span class="sub">거래량 급감·횡보</span></td>
+<td>디아이<br><span class="code">003160</span></td><td class="num">28,150원</td>
+<td class="num down">-2.76%</td><td>2026-11-11<br><span class="sub">+23.2%</span></td>
+<td class="num">0.15배</td><td class="num down">-17.2%</td>
+<td class="num">34거래일</td><td>지지</td></tr><tr data-search="사이버보안 지니언스 263860"><td><b>사이버보안</b><br><span class="sub">재급등·횡보 이탈</span></td>
+<td>지니언스<br><span class="code">263860</span></td><td class="num">94,300원</td>
+<td class="num up">+21.68%</td><td>2026-12-30<br><span class="sub">+21.7%</span></td>
+<td class="num">0.48배</td><td class="num down">-6.4%</td>
+<td class="num">0거래일</td><td>상승</td></tr><tr data-search="협동로봇 레인보우로보틱스 277810"><td><b>협동로봇</b><br><span class="sub">횡보 추적</span></td>
+<td>레인보우로보틱스<br><span class="code">277810</span></td><td class="num">559,000원</td>
+<td class="num up">+3.71%</td><td>2026-11-18<br><span class="sub">+19.8%</span></td>
+<td class="num">0.43배</td><td class="num down">-9.5%</td>
+<td class="num">29거래일</td><td>상승</td></tr><tr data-search="보안주(정보) 윈스테크넷 136540"><td><b>보안주(정보)</b><br><span class="sub">급락 뒤 반등·지지 재확인</span></td>
+<td>윈스테크넷<br><span class="code">136540</span></td><td class="num">22,250원</td>
+<td class="num up">+1.60%</td><td>2026-12-17<br><span class="sub">+31.4%</span></td>
+<td class="num">0.16배</td><td class="num down">-25.6%</td>
+<td class="num">8거래일</td><td>상승</td></tr><tr data-search="보험 현대해상 001450"><td><b>보험</b><br><span class="sub">급등 이력 없음</span></td>
+<td>현대해상<br><span class="code">001450</span></td><td class="num">44,350원</td>
+<td class="num down">-0.22%</td><td>-<br><span class="sub"></span></td>
+<td class="num">-</td><td class="num flat">-</td>
+<td class="num">-</td><td>지지</td></tr><tr data-search="반도체 소부장 와이씨 232140"><td><b>반도체 소부장</b><br><span class="sub">횡보 추적</span></td>
+<td>와이씨<br><span class="code">232140</span></td><td class="num">16,300원</td>
+<td class="num up">+0.93%</td><td>2026-11-11<br><span class="sub">+19.0%</span></td>
+<td class="num">0.49배</td><td class="num down">-6.9%</td>
+<td class="num">34거래일</td><td>상승</td></tr><tr data-search="제약/바이오 바이넥스 053030"><td><b>제약/바이오</b><br><span class="sub">12/30 강한 테마</span></td>
+<td>바이넥스<br><span class="code">053030</span></td><td class="num">11,490원</td>
+<td class="num up">+29.98%</td><td>2026-12-30<br><span class="sub">+30.7%</span></td>
+<td class="num">0.38배</td><td class="num flat">+0.0%</td>
+<td class="num">0거래일</td><td>상승</td></tr><tr data-search="2차전지 에코프로비엠 247540"><td><b>2차전지</b><br><span class="sub">강한 테마이나 월봉 패스</span></td>
+<td>에코프로비엠<br><span class="code">247540</span></td><td class="num">114,200원</td>
+<td class="num up">+9.39%</td><td>-<br><span class="sub"></span></td>
+<td class="num">-</td><td class="num down">-25.9%</td>
+<td class="num">-</td><td>하락추세 패스</td></tr><tr data-search="해운 팬오션 028670"><td><b>해운</b><br><span class="sub">12/30 강한 테마</span></td>
+<td>팬오션<br><span class="code">028670</span></td><td class="num">5,860원</td>
+<td class="num up">+9.94%</td><td>-<br><span class="sub"></span></td>
+<td class="num">-</td><td class="num down">-25.2%</td>
+<td class="num">-</td><td>지지</td></tr><tr data-search="엔터 JYP Ent. 035900"><td><b>엔터</b><br><span class="sub">12/30 강한 테마</span></td>
+<td>JYP Ent.<br><span class="code">035900</span></td><td class="num">52,800원</td>
+<td class="num up">+8.64%</td><td>-<br><span class="sub"></span></td>
+<td class="num">-</td><td class="num down">-3.8%</td>
+<td class="num">-</td><td>상승</td></tr></tbody></table></div></section>
+
+<section id="bigdays"><h2>🚀 급등 추적 레이더 (117종목)</h2>
+<p class="sub">조건: (거래대금 1,000억원 이상 AND 상승률 10% 이상) OR 상승률 15% 이상 · 테마로 엮여 오른 종목은 한 번 더 오른다는 가설 추적 · 기준일 = 가장 최근 조건 충족일</p>
+<details open><summary>테마 미분류 <span>61종목</span></summary>
+<div class="tblwrap"><table><thead><tr><th>종목</th><th>급등 기준일</th><th>현재가</th><th>기준일 대비</th><th>경과</th><th>고점 대비</th><th>거래대금</th><th>월봉</th></tr></thead><tbody><tr data-search="다비오 0012G0 ">
+<td><b>다비오</b> <span class="code">0012G0</span><br><span class="sub"> · 신규 포착</span></td>
+<td>2026-12-29<br><span class="sub">16,460원 · +15.0%</span></td>
+<td class="num">17,930원<br><span class="up">+8.86%</span></td>
+<td class="num big up">+8.9%</td>
+<td class="num">D+1</td>
+<td class="num down">-9.7%</td>
+<td class="num">1,901억</td>
+<td>-</td></tr><tr data-search="휴럼 353190 ">
+<td><b>휴럼</b> <span class="code">353190</span><br><span class="sub"> · 신규 포착</span></td>
+<td>2026-12-29<br><span class="sub">1,620원 · +23.5%</span></td>
+<td class="num">1,744원<br><span class="up">+7.65%</span></td>
+<td class="num big up">+7.7%</td>
+<td class="num">D+1</td>
+<td class="num down">-1.5%</td>
+<td class="num">6억</td>
+<td>하락추세 패스</td></tr><tr data-search="지에프아이 493330 ">
+<td><b>지에프아이</b> <span class="code">493330</span><br><span class="sub"> · 신규 포착</span></td>
+<td>2026-12-29<br><span class="sub">12,110원 · +17.2%</span></td>
+<td class="num">12,960원<br><span class="up">+7.73%</span></td>
+<td class="num big up">+7.0%</td>
+<td class="num">D+1</td>
+<td class="num flat">+0.0%</td>
+<td class="num">30억</td>
+<td>하락추세 패스</td></tr><tr data-search="쏘닉스 088280 ">
+<td><b>쏘닉스</b> <span class="code">088280</span><br><span class="sub"> · 신규 포착</span></td>
+<td>2026-12-29<br><span class="sub">5,010원 · +16.5%</span></td>
+<td class="num">5,360원<br><span class="up">+7.20%</span></td>
+<td class="num big up">+7.0%</td>
+<td class="num">D+1</td>
+<td class="num down">-3.4%</td>
+<td class="num">18억</td>
+<td>지지</td></tr><tr data-search="더블유씨피 393890 ">
+<td><b>더블유씨피</b> <span class="code">393890</span><br><span class="sub"> · 신규 포착</span></td>
+<td>2026-12-29<br><span class="sub">3,860원 · +21.6%</span></td>
+<td class="num">4,110원<br><span class="up">+7.73%</span></td>
+<td class="num big up">+6.5%</td>
+<td class="num">D+1</td>
+<td class="num down">-0.7%</td>
+<td class="num">36억</td>
+<td>하락추세 패스</td></tr><tr data-search="덕산테코피아 317330 ">
+<td><b>덕산테코피아</b> <span class="code">317330</span><br><span class="sub"> · 신규 포착</span></td>
+<td>2026-12-29<br><span class="sub">9,440원 · +19.5%</span></td>
+<td class="num">10,020원<br><span class="up">+6.26%</span></td>
+<td class="num big up">+6.1%</td>
+<td class="num">D+1</td>
+<td class="num down">-0.3%</td>
+<td class="num">6억</td>
+<td>하락추세 패스</td></tr><tr data-search="한화시스템 272210 ">
+<td><b>한화시스템</b> <span class="code">272210</span><br><span class="sub"> · 신규 포착</span></td>
+<td>2026-12-29<br><span class="sub">79,100원 · +10.3%</span></td>
+<td class="num">81,100원<br><span class="up">+2.27%</span></td>
+<td class="num big up">+2.5%</td>
+<td class="num">D+1</td>
+<td class="num down">-1.5%</td>
+<td class="num">807억</td>
+<td>하락추세 패스</td></tr><tr data-search="에이치브이엠 295310 ">
+<td><b>에이치브이엠</b> <span class="code">295310</span><br><span class="sub"> · 신규 포착</span></td>
+<td>2026-12-29<br><span class="sub">88,800원 · +19.0%</span></td>
+<td class="num">90,700원<br><span class="up">+2.60%</span></td>
+<td class="num big up">+2.1%</td>
+<td class="num">D+1</td>
+<td class="num down">-1.7%</td>
+<td class="num">187억</td>
+<td>상승</td></tr><tr data-search="HD현대에너지솔루션 322000 ">
+<td><b>HD현대에너지솔루션</b> <span class="code">322000</span><br><span class="sub"> · 신규 포착</span></td>
+<td>2026-12-29<br><span class="sub">110,700원 · +29.9%</span></td>
+<td class="num">112,900원<br><span class="up">+3.39%</span></td>
+<td class="num big up">+2.0%</td>
+<td class="num">D+1</td>
+<td class="num down">-3.6%</td>
+<td class="num">920억</td>
+<td>하락추세 패스</td></tr><tr data-search="펩트론 087010 ">
+<td><b>펩트론</b> <span class="code">087010</span><br><span class="sub"> · 신규 포착</span></td>
+<td>2026-12-29<br><span class="sub">113,800원 · +21.1%</span></td>
+<td class="num">116,000원<br><span class="up">+2.02%</span></td>
+<td class="num big up">+1.9%</td>
+<td class="num">D+1</td>
+<td class="num down">-3.3%</td>
+<td class="num">366억</td>
+<td>하락추세 패스</td></tr><tr data-search="지아이이노베이션 358570 ">
+<td><b>지아이이노베이션</b> <span class="code">358570</span><br><span class="sub"> · 신규 포착</span></td>
+<td>2026-12-29<br><span class="sub">11,660원 · +16.4%</span></td>
+<td class="num">11,880원<br><span class="up">+4.21%</span></td>
+<td class="num big up">+1.9%</td>
+<td class="num">D+1</td>
+<td class="num down">-2.0%</td>
+<td class="num">127억</td>
+<td>지지</td></tr><tr data-search="KH바텍 060720 ">
+<td><b>KH바텍</b> <span class="code">060720</span><br><span class="sub"> · 신규 포착</span></td>
+<td>2026-12-29<br><span class="sub">20,900원 · +14.0%</span></td>
+<td class="num">21,150원<br><span class="up">+1.93%</span></td>
+<td class="num big up">+1.2%</td>
+<td class="num">D+1</td>
+<td class="num down">-1.9%</td>
+<td class="num">678억</td>
+<td>상승</td></tr><tr data-search="삼성SDI 006400 ">
+<td><b>삼성SDI</b> <span class="code">006400</span><br><span class="sub"> · 신규 포착</span></td>
+<td>2026-12-29<br><span class="sub">467,000원 · +11.7%</span></td>
+<td class="num">472,000원<br><span class="up">+0.32%</span></td>
+<td class="num big up">+1.1%</td>
+<td class="num">D+1</td>
+<td class="num down">-0.7%</td>
+<td class="num">1,877억</td>
+<td>하락추세 패스</td></tr><tr data-search="넥스아이 493410 ">
+<td><b>넥스아이</b> <span class="code">493410</span><br><span class="sub"> · 신규 포착</span></td>
+<td>2026-12-29<br><span class="sub">6,400원 · +22.1%</span></td>
+<td class="num">6,460원<br><span class="up">+2.54%</span></td>
+<td class="num big up">+0.9%</td>
+<td class="num">D+1</td>
+<td class="num down">-12.5%</td>
+<td class="num">388억</td>
+<td>-</td></tr><tr data-search="제논 0158J0 ">
+<td><b>제논</b> <span class="code">0158J0</span><br><span class="sub"> · 신규 포착</span></td>
+<td>2026-12-30<br><span class="sub">50,100원 · +29.8%</span></td>
+<td class="num">50,100원<br><span class="up">+29.79%</span></td>
+<td class="num big flat">+0.0%</td>
+<td class="num">D+0</td>
+<td class="num flat">+0.0%</td>
+<td class="num">1,097억</td>
+<td>-</td></tr><tr data-search="파라택시스이더리움 290560 ">
+<td><b>파라택시스이더리움</b> <span class="code">290560</span><br><span class="sub"> · 신규 포착</span></td>
+<td>2026-12-30<br><span class="sub">3,785원 · +29.9%</span></td>
+<td class="num">3,785원<br><span class="up">+29.85%</span></td>
+<td class="num big flat">+0.0%</td>
+<td class="num">D+0</td>
+<td class="num flat">+0.0%</td>
+<td class="num">30억</td>
+<td>하락추세 패스</td></tr><tr data-search="뉴온 123840 ">
+<td><b>뉴온</b> <span class="code">123840</span><br><span class="sub"> · 신규 포착</span></td>
+<td>2026-12-30<br><span class="sub">3,565원 · +29.9%</span></td>
+<td class="num">3,565원<br><span class="up">+29.87%</span></td>
+<td class="num big flat">+0.0%</td>
+<td class="num">D+0</td>
+<td class="num flat">+0.0%</td>
+<td class="num">47억</td>
+<td>하락추세 패스</td></tr><tr data-search="소마젠 950200 ">
+<td><b>소마젠</b> <span class="code">950200</span><br><span class="sub"> · 신규 포착</span></td>
+<td>2026-12-30<br><span class="sub">8,740원 · +29.9%</span></td>
+<td class="num">8,740원<br><span class="up">+29.87%</span></td>
+<td class="num big flat">+0.0%</td>
+<td class="num">D+0</td>
+<td class="num flat">+0.0%</td>
+<td class="num">287억</td>
+<td>하락추세 패스</td></tr><tr data-search="인터엑스 480200 ">
+<td><b>인터엑스</b> <span class="code">480200</span><br><span class="sub"> · 신규 포착</span></td>
+<td>2026-12-30<br><span class="sub">18,500원 · +23.3%</span></td>
+<td class="num">18,500원<br><span class="up">+23.75%</span></td>
+<td class="num big flat">+0.0%</td>
+<td class="num">D+0</td>
+<td class="num down">-3.6%</td>
+<td class="num">3,181억</td>
+<td>-</td></tr><tr data-search="데스틴파워 273940 ">
+<td><b>데스틴파워</b> <span class="code">273940</span><br><span class="sub"> · 신규 포착</span></td>
+<td>2026-12-30<br><span class="sub">11,880원 · +8.0%</span></td>
+<td class="num">11,880원<br><span class="up">+9.09%</span></td>
+<td class="num big flat">+0.0%</td>
+<td class="num">D+0</td>
+<td class="num down">-9.3%</td>
+<td class="num">2,807억</td>
+<td>-</td></tr><tr data-search="썸에이지 208640 ">
+<td><b>썸에이지</b> <span class="code">208640</span><br><span class="sub"> · 신규 포착</span></td>
+<td>2026-12-30<br><span class="sub">3,675원 · +16.1%</span></td>
+<td class="num">3,675원<br><span class="up">+16.11%</span></td>
+<td class="num big flat">+0.0%</td>
+<td class="num">D+0</td>
+<td class="num down">-3.8%</td>
+<td class="num">16억</td>
+<td>상승</td></tr><tr data-search="네오사피엔스 0161M0 ">
+<td><b>네오사피엔스</b> <span class="code">0161M0</span><br><span class="sub"> · 신규 포착</span></td>
+<td>2026-12-30<br><span class="sub">7,420원 · +23.7%</span></td>
+<td class="num">7,420원<br><span class="up">+23.87%</span></td>
+<td class="num big flat">+0.0%</td>
+<td class="num">D+0</td>
+<td class="num down">-4.5%</td>
+<td class="num">299억</td>
+<td>-</td></tr><tr data-search="CJ 바이오사이언스 311690 ">
+<td><b>CJ 바이오사이언스</b> <span class="code">311690</span><br><span class="sub"> · 신규 포착</span></td>
+<td>2026-12-30<br><span class="sub">4,260원 · +13.0%</span></td>
+<td class="num">4,260원<br><span class="up">+17.19%</span></td>
+<td class="num big flat">+0.0%</td>
+<td class="num">D+0</td>
+<td class="num down">-0.5%</td>
+<td class="num">5억</td>
+<td>하락추세 패스</td></tr><tr data-search="에코프로머티 450080 ">
+<td><b>에코프로머티</b> <span class="code">450080</span><br><span class="sub"> · 신규 포착</span></td>
+<td>2026-12-30<br><span class="sub">39,700원 · +17.8%</span></td>
+<td class="num">39,700원<br><span class="up">+17.98%</span></td>
+<td class="num big flat">+0.0%</td>
+<td class="num">D+0</td>
+<td class="num down">-2.5%</td>
+<td class="num">1,153억</td>
+<td>하락추세 패스</td></tr><tr data-search="부산산업 011390 ">
+<td><b>부산산업</b> <span class="code">011390</span><br><span class="sub"> · 신규 포착</span></td>
+<td>2026-12-30<br><span class="sub">53,100원 · +18.5%</span></td>
+<td class="num">53,100원<br><span class="up">+18.53%</span></td>
+<td class="num big flat">+0.0%</td>
+<td class="num">D+0</td>
+<td class="num down">-1.1%</td>
+<td class="num">21억</td>
+<td>하락추세 패스</td></tr><tr data-search="강원에너지 114190 ">
+<td><b>강원에너지</b> <span class="code">114190</span><br><span class="sub"> · 신규 포착</span></td>
+<td>2026-12-30<br><span class="sub">10,490원 · +29.7%</span></td>
+<td class="num">10,490원<br><span class="up">+29.99%</span></td>
+<td class="num big flat">+0.0%</td>
+<td class="num">D+0</td>
+<td class="num flat">+0.0%</td>
+<td class="num">450억</td>
+<td>하락추세 패스</td></tr><tr data-search="바이넥스 053030 ">
+<td><b>바이넥스</b> <span class="code">053030</span><br><span class="sub"> · 신규 포착</span></td>
+<td>2026-12-30<br><span class="sub">11,490원 · +30.7%</span></td>
+<td class="num">11,490원<br><span class="up">+29.98%</span></td>
+<td class="num big flat">+0.0%</td>
+<td class="num">D+0</td>
+<td class="num flat">+0.0%</td>
+<td class="num">272억</td>
+<td>상승</td></tr><tr data-search="제이케이시냅스 060230 ">
+<td><b>제이케이시냅스</b> <span class="code">060230</span><br><span class="sub"> · 신규 포착</span></td>
+<td>2026-12-30<br><span class="sub">803원 · +29.9%</span></td>
+<td class="num">803원<br><span class="up">+29.94%</span></td>
+<td class="num big flat">+0.0%</td>
+<td class="num">D+0</td>
+<td class="num flat">+0.0%</td>
+<td class="num">22억</td>
+<td>하락추세 패스</td></tr><tr data-search="광진실업 026910 ">
+<td><b>광진실업</b> <span class="code">026910</span><br><span class="sub"> · 신규 포착</span></td>
+<td>2026-12-30<br><span class="sub">920원 · +29.9%</span></td>
+<td class="num">920원<br><span class="up">+29.94%</span></td>
+<td class="num big flat">+0.0%</td>
+<td class="num">D+0</td>
+<td class="num flat">+0.0%</td>
+<td class="num">12억</td>
+<td>하락추세 패스</td></tr><tr data-search="뷰노 338220 ">
+<td><b>뷰노</b> <span class="code">338220</span><br><span class="sub"> · 신규 포착</span></td>
+<td>2026-12-30<br><span class="sub">10,380원 · +26.4%</span></td>
+<td class="num">10,380원<br><span class="up">+29.91%</span></td>
+<td class="num big flat">+0.0%</td>
+<td class="num">D+0</td>
+<td class="num flat">+0.0%</td>
+<td class="num">109억</td>
+<td>하락추세 패스</td></tr><tr data-search="바이오톡스텍 086040 ">
+<td><b>바이오톡스텍</b> <span class="code">086040</span><br><span class="sub"> · 신규 포착</span></td>
+<td>2026-12-30<br><span class="sub">6,000원 · +23.8%</span></td>
+<td class="num">6,000원<br><span class="up">+29.87%</span></td>
+<td class="num big flat">+0.0%</td>
+<td class="num">D+0</td>
+<td class="num flat">+0.0%</td>
+<td class="num">102억</td>
+<td>상승</td></tr><tr data-search="씨엔알리서치 359090 ">
+<td><b>씨엔알리서치</b> <span class="code">359090</span><br><span class="sub"> · 신규 포착</span></td>
+<td>2026-12-30<br><span class="sub">4,115원 · +22.5%</span></td>
+<td class="num">4,115원<br><span class="up">+24.51%</span></td>
+<td class="num big flat">+0.0%</td>
+<td class="num">D+0</td>
+<td class="num down">-4.2%</td>
+<td class="num">28억</td>
+<td>상승</td></tr><tr data-search="한컴위드 054920 ">
+<td><b>한컴위드</b> <span class="code">054920</span><br><span class="sub"> · 신규 포착</span></td>
+<td>2026-12-30<br><span class="sub">8,480원 · +23.6%</span></td>
+<td class="num">8,480원<br><span class="up">+24.16%</span></td>
+<td class="num big flat">+0.0%</td>
+<td class="num">D+0</td>
+<td class="num down">-3.7%</td>
+<td class="num">2,135억</td>
+<td>상승</td></tr><tr data-search="엠로 058970 ">
+<td><b>엠로</b> <span class="code">058970</span><br><span class="sub"> · 신규 포착</span></td>
+<td>2026-12-30<br><span class="sub">20,650원 · +22.5%</span></td>
+<td class="num">20,650원<br><span class="up">+23.65%</span></td>
+<td class="num big flat">+0.0%</td>
+<td class="num">D+0</td>
+<td class="num down">-4.4%</td>
+<td class="num">418억</td>
+<td>하락추세 패스</td></tr><tr data-search="페스카로 0015S0 ">
+<td><b>페스카로</b> <span class="code">0015S0</span><br><span class="sub"> · 신규 포착</span></td>
+<td>2026-12-30<br><span class="sub">15,410원 · +19.7%</span></td>
+<td class="num">15,410원<br><span class="up">+19.36%</span></td>
+<td class="num big flat">+0.0%</td>
+<td class="num">D+0</td>
+<td class="num down">-6.2%</td>
+<td class="num">1,633억</td>
+<td>지지</td></tr><tr data-search="모니터랩 434480 ">
+<td><b>모니터랩</b> <span class="code">434480</span><br><span class="sub"> · 신규 포착</span></td>
+<td>2026-12-30<br><span class="sub">4,225원 · +20.4%</span></td>
+<td class="num">4,225원<br><span class="up">+21.58%</span></td>
+<td class="num big flat">+0.0%</td>
+<td class="num">D+0</td>
+<td class="num down">-6.1%</td>
+<td class="num">178억</td>
+<td>지지</td></tr><tr data-search="래블업 0147B0 ">
+<td><b>래블업</b> <span class="code">0147B0</span><br><span class="sub"> · 신규 포착</span></td>
+<td>2026-12-30<br><span class="sub">23,100원 · +21.0%</span></td>
+<td class="num">23,100원<br><span class="up">+21.01%</span></td>
+<td class="num big flat">+0.0%</td>
+<td class="num">D+0</td>
+<td class="num down">-6.9%</td>
+<td class="num">249억</td>
+<td>-</td></tr><tr data-search="지니언스 263860 ">
+<td><b>지니언스</b> <span class="code">263860</span><br><span class="sub"> · 신규 포착</span></td>
+<td>2026-12-30<br><span class="sub">94,300원 · +21.7%</span></td>
+<td class="num">94,300원<br><span class="up">+21.68%</span></td>
+<td class="num big flat">+0.0%</td>
+<td class="num">D+0</td>
+<td class="num down">-6.4%</td>
+<td class="num">6,276억</td>
+<td>상승</td></tr><tr data-search="에스프리즘 288620 ">
+<td><b>에스프리즘</b> <span class="code">288620</span><br><span class="sub"> · 신규 포착</span></td>
+<td>2026-12-30<br><span class="sub">3,030원 · +22.7%</span></td>
+<td class="num">3,030원<br><span class="up">+22.42%</span></td>
+<td class="num big flat">+0.0%</td>
+<td class="num">D+0</td>
+<td class="num down">-1.8%</td>
+<td class="num">4억</td>
+<td>하락추세 패스</td></tr><tr data-search="아우토크립트 331740 ">
+<td><b>아우토크립트</b> <span class="code">331740</span><br><span class="sub"> · 신규 포착</span></td>
+<td>2026-12-30<br><span class="sub">9,970원 · +19.1%</span></td>
+<td class="num">9,970원<br><span class="up">+19.12%</span></td>
+<td class="num big flat">+0.0%</td>
+<td class="num">D+0</td>
+<td class="num down">-1.7%</td>
+<td class="num">43억</td>
+<td>하락추세 패스</td></tr><tr data-search="코셈 360350 ">
+<td><b>코셈</b> <span class="code">360350</span><br><span class="sub"> · 신규 포착</span></td>
+<td>2026-12-30<br><span class="sub">8,830원 · +19.3%</span></td>
+<td class="num">8,830원<br><span class="up">+19.97%</span></td>
+<td class="num big flat">+0.0%</td>
+<td class="num">D+0</td>
+<td class="num down">-1.9%</td>
+<td class="num">4억</td>
+<td>지지</td></tr><tr data-search="미래나노텍 095500 ">
+<td><b>미래나노텍</b> <span class="code">095500</span><br><span class="sub"> · 신규 포착</span></td>
+<td>2026-12-30<br><span class="sub">7,110원 · +17.1%</span></td>
+<td class="num">7,110원<br><span class="up">+17.91%</span></td>
+<td class="num big flat">+0.0%</td>
+<td class="num">D+0</td>
+<td class="num down">-3.4%</td>
+<td class="num">300억</td>
+<td>하락추세 패스</td></tr><tr data-search="좋은사람들 033340 ">
+<td><b>좋은사람들</b> <span class="code">033340</span><br><span class="sub"> · 신규 포착</span></td>
+<td>2026-12-30<br><span class="sub">3,155원 · +19.7%</span></td>
+<td class="num">3,155원<br><span class="up">+19.51%</span></td>
+<td class="num big flat">+0.0%</td>
+<td class="num">D+0</td>
+<td class="num down">-2.8%</td>
+<td class="num">82억</td>
+<td>하락추세 패스</td></tr><tr data-search="디티에스 0015M0 ">
+<td><b>디티에스</b> <span class="code">0015M0</span><br><span class="sub"> · 신규 포착</span></td>
+<td>2026-12-30<br><span class="sub">13,510원 · +15.0%</span></td>
+<td class="num">13,510원<br><span class="up">+15.27%</span></td>
+<td class="num big flat">+0.0%</td>
+<td class="num">D+0</td>
+<td class="num down">-1.7%</td>
+<td class="num">68억</td>
+<td>-</td></tr><tr data-search="티사이언티픽 057680 ">
+<td><b>티사이언티픽</b> <span class="code">057680</span><br><span class="sub"> · 신규 포착</span></td>
+<td>2026-12-30<br><span class="sub">1,730원 · +14.4%</span></td>
+<td class="num">1,730원<br><span class="up">+16.50%</span></td>
+<td class="num big flat">+0.0%</td>
+<td class="num">D+0</td>
+<td class="num down">-6.2%</td>
+<td class="num">14억</td>
+<td>하락추세 패스</td></tr><tr data-search="아크릴 0007C0 ">
+<td><b>아크릴</b> <span class="code">0007C0</span><br><span class="sub"> · 신규 포착</span></td>
+<td>2026-12-30<br><span class="sub">19,400원 · +14.4%</span></td>
+<td class="num">19,400원<br><span class="up">+15.34%</span></td>
+<td class="num big flat">+0.0%</td>
+<td class="num">D+0</td>
+<td class="num down">-2.3%</td>
+<td class="num">179억</td>
+<td>하락추세 패스</td></tr><tr data-search="알지노믹스 476830 ">
+<td><b>알지노믹스</b> <span class="code">476830</span><br><span class="sub"> · 신규 포착</span></td>
+<td>2026-12-30<br><span class="sub">37,350원 · +14.1%</span></td>
+<td class="num">37,350원<br><span class="up">+14.92%</span></td>
+<td class="num big flat">+0.0%</td>
+<td class="num">D+0</td>
+<td class="num down">-3.0%</td>
+<td class="num">381억</td>
+<td>지지</td></tr><tr data-search="하이텍팜 106190 ">
+<td><b>하이텍팜</b> <span class="code">106190</span><br><span class="sub"> · 신규 포착</span></td>
+<td>2026-12-30<br><span class="sub">8,540원 · +16.0%</span></td>
+<td class="num">8,540원<br><span class="up">+16.51%</span></td>
+<td class="num big flat">+0.0%</td>
+<td class="num">D+0</td>
+<td class="num down">-0.1%</td>
+<td class="num">8억</td>
+<td>하락추세 패스</td></tr><tr data-search="에이텀 355690 ">
+<td><b>에이텀</b> <span class="code">355690</span><br><span class="sub"> · 신규 포착</span></td>
+<td>2026-12-30<br><span class="sub">6,970원 · +14.1%</span></td>
+<td class="num">6,970원<br><span class="up">+15.02%</span></td>
+<td class="num big flat">+0.0%</td>
+<td class="num">D+0</td>
+<td class="num down">-2.7%</td>
+<td class="num">24억</td>
+<td>지지</td></tr><tr data-search="빅웨이브로보틱스 0035S0 ">
+<td><b>빅웨이브로보틱스</b> <span class="code">0035S0</span><br><span class="sub"> · 신규 포착</span></td>
+<td>2026-12-30<br><span class="sub">29,650원 · +8.6%</span></td>
+<td class="num">29,650원<br><span class="up">+10.63%</span></td>
+<td class="num big flat">+0.0%</td>
+<td class="num">D+0</td>
+<td class="num down">-0.2%</td>
+<td class="num">1,068억</td>
+<td>-</td></tr><tr data-search="미래에셋벤처투자 100790 ">
+<td><b>미래에셋벤처투자</b> <span class="code">100790</span><br><span class="sub"> · 신규 포착</span></td>
+<td>2026-12-30<br><span class="sub">26,900원 · +9.6%</span></td>
+<td class="num">26,900원<br><span class="up">+10.02%</span></td>
+<td class="num big flat">+0.0%</td>
+<td class="num">D+0</td>
+<td class="num down">-4.9%</td>
+<td class="num">1,671억</td>
+<td>상승</td></tr><tr data-search="나라스페이스테크놀로지 478340 ">
+<td><b>나라스페이스테크놀로지</b> <span class="code">478340</span><br><span class="sub"> · 신규 포착</span></td>
+<td>2026-12-29<br><span class="sub">10,350원 · +15.9%</span></td>
+<td class="num">10,330원<br><span class="up">+0.10%</span></td>
+<td class="num big down">-0.2%</td>
+<td class="num">D+1</td>
+<td class="num down">-5.1%</td>
+<td class="num">17억</td>
+<td>하락추세 패스</td></tr><tr data-search="OCI홀딩스 010060 ">
+<td><b>OCI홀딩스</b> <span class="code">010060</span><br><span class="sub"> · 신규 포착</span></td>
+<td>2026-12-29<br><span class="sub">234,500원 · +18.9%</span></td>
+<td class="num">234,000원<br><span class="flat">+0.00%</span></td>
+<td class="num big down">-0.2%</td>
+<td class="num">D+1</td>
+<td class="num down">-2.5%</td>
+<td class="num">542억</td>
+<td>하락추세 패스</td></tr><tr data-search="한화솔루션 009830 ">
+<td><b>한화솔루션</b> <span class="code">009830</span><br><span class="sub"> · 신규 포착</span></td>
+<td>2026-12-29<br><span class="sub">27,350원 · +20.5%</span></td>
+<td class="num">27,200원<br><span class="flat">+0.00%</span></td>
+<td class="num big down">-0.6%</td>
+<td class="num">D+1</td>
+<td class="num down">-3.0%</td>
+<td class="num">1,180억</td>
+<td>하락추세 패스</td></tr><tr data-search="알멕 354320 ">
+<td><b>알멕</b> <span class="code">354320</span><br><span class="sub"> · 신규 포착</span></td>
+<td>2026-12-29<br><span class="sub">69,900원 · +26.2%</span></td>
+<td class="num">69,300원<br><span class="up">+0.73%</span></td>
+<td class="num big down">-0.9%</td>
+<td class="num">D+1</td>
+<td class="num down">-4.1%</td>
+<td class="num">226억</td>
+<td>상승</td></tr><tr data-search="노타 486990 ">
+<td><b>노타</b> <span class="code">486990</span><br><span class="sub"> · 신규 포착</span></td>
+<td>2026-12-29<br><span class="sub">23,450원 · +22.2%</span></td>
+<td class="num">23,200원<br><span class="down">-2.11%</span></td>
+<td class="num big down">-1.1%</td>
+<td class="num">D+1</td>
+<td class="num down">-6.6%</td>
+<td class="num">476억</td>
+<td>하락추세 패스</td></tr><tr data-search="멜콘 179880 ">
+<td><b>멜콘</b> <span class="code">179880</span><br><span class="sub"> · 신규 포착</span></td>
+<td>2026-12-29<br><span class="sub">10,320원 · +15.1%</span></td>
+<td class="num">10,180원<br><span class="down">-1.55%</span></td>
+<td class="num big down">-1.4%</td>
+<td class="num">D+1</td>
+<td class="num down">-4.0%</td>
+<td class="num">20억</td>
+<td>-</td></tr><tr data-search="클로봇 466100 ">
+<td><b>클로봇</b> <span class="code">466100</span><br><span class="sub"> · 신규 포착</span></td>
+<td>2026-12-29<br><span class="sub">29,750원 · +17.1%</span></td>
+<td class="num">29,300원<br><span class="up">+2.09%</span></td>
+<td class="num big down">-1.5%</td>
+<td class="num">D+1</td>
+<td class="num down">-1.7%</td>
+<td class="num">278억</td>
+<td>지지</td></tr><tr data-search="덕산넵코어스 266690 ">
+<td><b>덕산넵코어스</b> <span class="code">266690</span><br><span class="sub"> · 신규 포착</span></td>
+<td>2026-12-29<br><span class="sub">7,000원 · +19.7%</span></td>
+<td class="num">6,820원<br><span class="up">+0.89%</span></td>
+<td class="num big down">-2.6%</td>
+<td class="num">D+1</td>
+<td class="num down">-7.5%</td>
+<td class="num">28억</td>
+<td>-</td></tr><tr data-search="삼진엘앤디 054090 ">
+<td><b>삼진엘앤디</b> <span class="code">054090</span><br><span class="sub"> · 신규 포착</span></td>
+<td>2026-12-29<br><span class="sub">691원 · +29.9%</span></td>
+<td class="num">650원<br><span class="down">-5.93%</span></td>
+<td class="num big down">-5.9%</td>
+<td class="num">D+1</td>
+<td class="num down">-19.9%</td>
+<td class="num">10억</td>
+<td>하락추세 패스</td></tr><tr data-search="플라즈맵 405000 ">
+<td><b>플라즈맵</b> <span class="code">405000</span><br><span class="sub"> · 신규 포착</span></td>
+<td>2026-12-29<br><span class="sub">2,865원 · +29.9%</span></td>
+<td class="num">2,610원<br><span class="down">-8.90%</span></td>
+<td class="num big down">-8.9%</td>
+<td class="num">D+1</td>
+<td class="num down">-18.4%</td>
+<td class="num">3억</td>
+<td>하락추세 패스</td></tr></tbody></table></div></details><details open><summary>반도체·디스플레이 <span>20종목</span></summary>
+<div class="tblwrap"><table><thead><tr><th>종목</th><th>급등 기준일</th><th>현재가</th><th>기준일 대비</th><th>경과</th><th>고점 대비</th><th>거래대금</th><th>월봉</th></tr></thead><tbody><tr data-search="티엘비 356860 메모리·SSD PCB">
+<td><b>티엘비</b> <span class="code">356860</span><br><span class="sub">메모리·SSD PCB · 상승 후 눌림</span></td>
+<td>2026-11-11<br><span class="sub">38,250원 · +31.7%</span></td>
+<td class="num">45,100원<br><span class="down">-0.44%</span></td>
+<td class="num big up">+17.9%</td>
+<td class="num">D+34</td>
+<td class="num down">-8.7%</td>
+<td class="num">232억</td>
+<td>상승</td></tr><tr data-search="제우스 079370 반도체 습식장비">
+<td><b>제우스</b> <span class="code">079370</span><br><span class="sub">반도체 습식장비 · 상승 후 눌림</span></td>
+<td>2026-11-27<br><span class="sub">10,390원 · +15.4%</span></td>
+<td class="num">11,430원<br><span class="down">-0.70%</span></td>
+<td class="num big up">+10.0%</td>
+<td class="num">D+22</td>
+<td class="num down">-9.6%</td>
+<td class="num">15억</td>
+<td>상승</td></tr><tr data-search="코세스 089890 반도체 패키징 장비">
+<td><b>코세스</b> <span class="code">089890</span><br><span class="sub">반도체 패키징 장비 · 하락</span></td>
+<td>2026-11-10<br><span class="sub">28,450원 · +18.5%</span></td>
+<td class="num">29,050원<br><span class="up">+2.11%</span></td>
+<td class="num big up">+2.1%</td>
+<td class="num">D+35</td>
+<td class="num down">-33.1%</td>
+<td class="num">50억</td>
+<td>상승</td></tr><tr data-search="피에스케이홀딩스 031980 반도체 패키징 장비">
+<td><b>피에스케이홀딩스</b> <span class="code">031980</span><br><span class="sub">반도체 패키징 장비 · 상승 후 눌림</span></td>
+<td>2026-11-11<br><span class="sub">152,700원 · +20.1%</span></td>
+<td class="num">152,500원<br><span class="flat">+0.00%</span></td>
+<td class="num big down">-0.1%</td>
+<td class="num">D+34</td>
+<td class="num down">-8.9%</td>
+<td class="num">249억</td>
+<td>지지</td></tr><tr data-search="태성 323280 PCB·유리기판 장비">
+<td><b>태성</b> <span class="code">323280</span><br><span class="sub">PCB·유리기판 장비 · 하락/조정</span></td>
+<td>2026-11-27<br><span class="sub">51,900원 · +15.7%</span></td>
+<td class="num">51,800원<br><span class="up">+6.80%</span></td>
+<td class="num big down">-0.2%</td>
+<td class="num">D+22</td>
+<td class="num down">-12.2%</td>
+<td class="num">240억</td>
+<td>상승</td></tr><tr data-search="선익시스템 171090 OLED·반도체 장비">
+<td><b>선익시스템</b> <span class="code">171090</span><br><span class="sub">OLED·반도체 장비 · 하락/조정</span></td>
+<td>2026-11-26<br><span class="sub">73,300원 · +18.0%</span></td>
+<td class="num">73,000원<br><span class="down">-3.44%</span></td>
+<td class="num big down">-0.4%</td>
+<td class="num">D+23</td>
+<td class="num down">-13.3%</td>
+<td class="num">36억</td>
+<td>상승</td></tr><tr data-search="GST 083450 반도체 스크러버·칠러">
+<td><b>GST</b> <span class="code">083450</span><br><span class="sub">반도체 스크러버·칠러 · 하락/조정</span></td>
+<td>2026-11-11<br><span class="sub">43,000원 · +15.8%</span></td>
+<td class="num">42,600원<br><span class="down">-0.58%</span></td>
+<td class="num big down">-0.9%</td>
+<td class="num">D+34</td>
+<td class="num down">-18.9%</td>
+<td class="num">28억</td>
+<td>지지</td></tr><tr data-search="SFA반도체 036540 반도체 후공정">
+<td><b>SFA반도체</b> <span class="code">036540</span><br><span class="sub">반도체 후공정 · 상승 후 눌림</span></td>
+<td>2026-12-16<br><span class="sub">9,850원 · +17.8%</span></td>
+<td class="num">9,270원<br><span class="down">-2.93%</span></td>
+<td class="num big down">-5.9%</td>
+<td class="num">D+9</td>
+<td class="num down">-8.1%</td>
+<td class="num">232억</td>
+<td>상승</td></tr><tr data-search="원익홀딩스 030530 반도체 장비 지주">
+<td><b>원익홀딩스</b> <span class="code">030530</span><br><span class="sub">반도체 장비 지주 · 하락/조정</span></td>
+<td>2026-12-15<br><span class="sub">32,650원 · +10.7%</span></td>
+<td class="num">29,650원<br><span class="flat">+0.00%</span></td>
+<td class="num big down">-9.2%</td>
+<td class="num">D+10</td>
+<td class="num down">-10.4%</td>
+<td class="num">292억</td>
+<td>상승</td></tr><tr data-search="디아이 003160 반도체 검사장비">
+<td><b>디아이</b> <span class="code">003160</span><br><span class="sub">반도체 검사장비 · 상승 후 눌림</span></td>
+<td>2026-11-11<br><span class="sub">31,900원 · +23.2%</span></td>
+<td class="num">28,150원<br><span class="down">-2.76%</span></td>
+<td class="num big down">-11.8%</td>
+<td class="num">D+34</td>
+<td class="num down">-17.2%</td>
+<td class="num">81억</td>
+<td>지지</td></tr><tr data-search="원익QnC 074600 반도체 쿼츠·세라믹">
+<td><b>원익QnC</b> <span class="code">074600</span><br><span class="sub">반도체 쿼츠·세라믹 · 하락/조정</span></td>
+<td>2026-11-13<br><span class="sub">29,300원 · +19.4%</span></td>
+<td class="num">23,800원<br><span class="down">-0.83%</span></td>
+<td class="num big down">-18.8%</td>
+<td class="num">D+32</td>
+<td class="num down">-20.8%</td>
+<td class="num">32억</td>
+<td>지지</td></tr><tr data-search="네오셈 253590 SSD·메모리 검사장비">
+<td><b>네오셈</b> <span class="code">253590</span><br><span class="sub">SSD·메모리 검사장비 · 상승 후 눌림</span></td>
+<td>2026-11-11<br><span class="sub">15,740원 · +19.1%</span></td>
+<td class="num">12,690원<br><span class="down">-1.93%</span></td>
+<td class="num big down">-19.4%</td>
+<td class="num">D+34</td>
+<td class="num down">-25.6%</td>
+<td class="num">66억</td>
+<td>지지</td></tr><tr data-search="코리아써키트 007810 PCB·패키지서브스트레이트">
+<td><b>코리아써키트</b> <span class="code">007810</span><br><span class="sub">PCB·패키지서브스트레이트 · 하락</span></td>
+<td>2026-11-11<br><span class="sub">88,200원 · +29.1%</span></td>
+<td class="num">70,700원<br><span class="down">-2.21%</span></td>
+<td class="num big down">-19.8%</td>
+<td class="num">D+34</td>
+<td class="num down">-30.7%</td>
+<td class="num">52억</td>
+<td>지지</td></tr><tr data-search="샘씨엔에스 252990 반도체 검사부품">
+<td><b>샘씨엔에스</b> <span class="code">252990</span><br><span class="sub">반도체 검사부품 · 하락</span></td>
+<td>2026-11-11<br><span class="sub">15,800원 · +24.9%</span></td>
+<td class="num">12,400원<br><span class="up">+1.06%</span></td>
+<td class="num big down">-21.5%</td>
+<td class="num">D+34</td>
+<td class="num down">-31.6%</td>
+<td class="num">80억</td>
+<td>지지</td></tr><tr data-search="티에프이 425420 반도체 테스트보드·소켓">
+<td><b>티에프이</b> <span class="code">425420</span><br><span class="sub">반도체 테스트보드·소켓 · 상승 후 눌림</span></td>
+<td>2026-10-27<br><span class="sub">76,200원 · +22.9%</span></td>
+<td class="num">58,300원<br><span class="down">-1.19%</span></td>
+<td class="num big down">-23.5%</td>
+<td class="num">D+45</td>
+<td class="num down">-37.1%</td>
+<td class="num">96억</td>
+<td>지지</td></tr><tr data-search="아스플로 159010 반도체 가스배관 부품">
+<td><b>아스플로</b> <span class="code">159010</span><br><span class="sub">반도체 가스배관 부품 · 횡보</span></td>
+<td>2026-11-11<br><span class="sub">33,350원 · +22.4%</span></td>
+<td class="num">25,100원<br><span class="down">-4.02%</span></td>
+<td class="num big down">-24.7%</td>
+<td class="num">D+34</td>
+<td class="num down">-36.5%</td>
+<td class="num">41억</td>
+<td>지지</td></tr><tr data-search="광전자 017900 광센서·전자부품">
+<td><b>광전자</b> <span class="code">017900</span><br><span class="sub">광센서·전자부품 · 하락/조정</span></td>
+<td>2026-10-29<br><span class="sub">9,710원 · +19.7%</span></td>
+<td class="num">6,670원<br><span class="down">-0.15%</span></td>
+<td class="num big down">-31.3%</td>
+<td class="num">D+43</td>
+<td class="num down">-35.7%</td>
+<td class="num">16억</td>
+<td>지지</td></tr><tr data-search="성호전자 043260 반도체 장비·전자부품">
+<td><b>성호전자</b> <span class="code">043260</span><br><span class="sub">반도체 장비·전자부품 · 하락</span></td>
+<td>2026-11-18<br><span class="sub">26,750원 · +12.4%</span></td>
+<td class="num">18,280원<br><span class="up">+1.73%</span></td>
+<td class="num big down">-31.7%</td>
+<td class="num">D+29</td>
+<td class="num down">-33.8%</td>
+<td class="num">145억</td>
+<td>지지</td></tr><tr data-search="타이거일렉 219130 반도체 검사 PCB">
+<td><b>타이거일렉</b> <span class="code">219130</span><br><span class="sub">반도체 검사 PCB · 하락</span></td>
+<td>2026-11-11<br><span class="sub">107,900원 · +20.4%</span></td>
+<td class="num">72,000원<br><span class="down">-0.14%</span></td>
+<td class="num big down">-33.3%</td>
+<td class="num">D+34</td>
+<td class="num down">-40.0%</td>
+<td class="num">45억</td>
+<td>지지</td></tr><tr data-search="뉴파워프라즈마 144960 반도체·디스플레이 장비">
+<td><b>뉴파워프라즈마</b> <span class="code">144960</span><br><span class="sub">반도체·디스플레이 장비 · 하락</span></td>
+<td>2026-11-11<br><span class="sub">14,280원 · +20.8%</span></td>
+<td class="num">9,420원<br><span class="up">+0.43%</span></td>
+<td class="num big down">-34.0%</td>
+<td class="num">D+34</td>
+<td class="num down">-36.1%</td>
+<td class="num">44억</td>
+<td>지지</td></tr></tbody></table></div></details><details open><summary>항공·여행·물류 <span>6종목</span></summary>
+<div class="tblwrap"><table><thead><tr><th>종목</th><th>급등 기준일</th><th>현재가</th><th>기준일 대비</th><th>경과</th><th>고점 대비</th><th>거래대금</th><th>월봉</th></tr></thead><tbody><tr data-search="한진칼 180640 항공·물류 지주">
+<td><b>한진칼</b> <span class="code">180640</span><br><span class="sub">항공·물류 지주 · 하락</span></td>
+<td>2026-11-03<br><span class="sub">175,200원 · +21.6%</span></td>
+<td class="num">165,000원<br><span class="down">-1.61%</span></td>
+<td class="num big down">-5.8%</td>
+<td class="num">D+40</td>
+<td class="num down">-43.3%</td>
+<td class="num">105억</td>
+<td>상승</td></tr><tr data-search="진에어 272450 LCC 항공">
+<td><b>진에어</b> <span class="code">272450</span><br><span class="sub">LCC 항공 · 하락</span></td>
+<td>2026-11-10<br><span class="sub">7,990원 · +28.2%</span></td>
+<td class="num">7,400원<br><span class="up">+0.54%</span></td>
+<td class="num big down">-7.4%</td>
+<td class="num">D+35</td>
+<td class="num down">-27.4%</td>
+<td class="num">28억</td>
+<td>상승</td></tr><tr data-search="대한항공 003490 항공">
+<td><b>대한항공</b> <span class="code">003490</span><br><span class="sub">항공 · 하락</span></td>
+<td>2026-11-10<br><span class="sub">32,600원 · +11.8%</span></td>
+<td class="num">29,700원<br><span class="down">-0.34%</span></td>
+<td class="num big down">-8.9%</td>
+<td class="num">D+35</td>
+<td class="num down">-12.4%</td>
+<td class="num">672억</td>
+<td>상승</td></tr><tr data-search="한진 002320 택배·종합물류">
+<td><b>한진</b> <span class="code">002320</span><br><span class="sub">택배·종합물류 · 하락</span></td>
+<td>2026-11-10<br><span class="sub">22,300원 · +29.2%</span></td>
+<td class="num">19,530원<br><span class="up">+0.21%</span></td>
+<td class="num big down">-12.4%</td>
+<td class="num">D+35</td>
+<td class="num down">-12.8%</td>
+<td class="num">2억</td>
+<td>상승</td></tr><tr data-search="하나투어 039130 여행">
+<td><b>하나투어</b> <span class="code">039130</span><br><span class="sub">여행 · 하락</span></td>
+<td>2026-11-18<br><span class="sub">35,450원 · +16.2%</span></td>
+<td class="num">29,050원<br><span class="up">+0.69%</span></td>
+<td class="num big down">-18.1%</td>
+<td class="num">D+29</td>
+<td class="num down">-26.0%</td>
+<td class="num">6억</td>
+<td>상승</td></tr><tr data-search="에어부산 298690 LCC 항공">
+<td><b>에어부산</b> <span class="code">298690</span><br><span class="sub">LCC 항공 · 횡보</span></td>
+<td>2026-12-14<br><span class="sub">2,440원 · +16.2%</span></td>
+<td class="num">1,918원<br><span class="down">-1.49%</span></td>
+<td class="num big down">-21.4%</td>
+<td class="num">D+11</td>
+<td class="num down">-26.2%</td>
+<td class="num">2억</td>
+<td>상승</td></tr></tbody></table></div></details><details open><summary>ESS·2차전지 <span>4종목</span></summary>
+<div class="tblwrap"><table><thead><tr><th>종목</th><th>급등 기준일</th><th>현재가</th><th>기준일 대비</th><th>경과</th><th>고점 대비</th><th>거래대금</th><th>월봉</th></tr></thead><tbody><tr data-search="서진시스템 178320 ESS·통신·반도체 장비부품">
+<td><b>서진시스템</b> <span class="code">178320</span><br><span class="sub">ESS·통신·반도체 장비부품 · 하락</span></td>
+<td>2026-12-29<br><span class="sub">35,150원 · +31.2%</span></td>
+<td class="num">38,000원<br><span class="up">+8.11%</span></td>
+<td class="num big up">+8.1%</td>
+<td class="num">D+1</td>
+<td class="num down">-0.8%</td>
+<td class="num">2,284억</td>
+<td>지지</td></tr><tr data-search="이수스페셜티케미컬 457190 전고체전지 황화리튬·정밀화학">
+<td><b>이수스페셜티케미컬</b> <span class="code">457190</span><br><span class="sub">전고체전지 황화리튬·정밀화학 · 하락/조정</span></td>
+<td>2026-12-08<br><span class="sub">87,500원 · +15.3%</span></td>
+<td class="num">91,000원<br><span class="up">+0.55%</span></td>
+<td class="num big up">+4.0%</td>
+<td class="num">D+15</td>
+<td class="num down">-7.3%</td>
+<td class="num">182억</td>
+<td>상승</td></tr><tr data-search="포스코퓨처엠 003670 2차전지 양·음극재">
+<td><b>포스코퓨처엠</b> <span class="code">003670</span><br><span class="sub">2차전지 양·음극재 · 하락/조정</span></td>
+<td>2026-10-06<br><span class="sub">209,000원 · +11.9%</span></td>
+<td class="num">185,100원<br><span class="up">+3.06%</span></td>
+<td class="num big down">-11.4%</td>
+<td class="num">D+59</td>
+<td class="num down">-11.9%</td>
+<td class="num">731억</td>
+<td>상승</td></tr><tr data-search="피노 033790 2차전지 양극재·전구체">
+<td><b>피노</b> <span class="code">033790</span><br><span class="sub">2차전지 양극재·전구체 · 하락</span></td>
+<td>2026-10-08<br><span class="sub">11,500원 · +17.4%</span></td>
+<td class="num">6,850원<br><span class="up">+1.33%</span></td>
+<td class="num big down">-40.4%</td>
+<td class="num">D+57</td>
+<td class="num down">-40.9%</td>
+<td class="num">98억</td>
+<td>상승</td></tr></tbody></table></div></details><details ><summary>로봇·기계·지주 <span>3종목</span></summary>
+<div class="tblwrap"><table><thead><tr><th>종목</th><th>급등 기준일</th><th>현재가</th><th>기준일 대비</th><th>경과</th><th>고점 대비</th><th>거래대금</th><th>월봉</th></tr></thead><tbody><tr data-search="로보티즈 108490 로봇 액추에이터·휴머노이드">
+<td><b>로보티즈</b> <span class="code">108490</span><br><span class="sub">로봇 액추에이터·휴머노이드 · 횡보</span></td>
+<td>2026-11-24<br><span class="sub">281,500원 · +12.8%</span></td>
+<td class="num">289,000원<br><span class="up">+0.35%</span></td>
+<td class="num big up">+2.7%</td>
+<td class="num">D+25</td>
+<td class="num down">-8.5%</td>
+<td class="num">696억</td>
+<td>상승</td></tr><tr data-search="한화머시너리앤서비스홀딩스 0220W0 지주·로봇·반도체장비·유통">
+<td><b>한화머시너리앤서비스홀딩스</b> <span class="code">0220W0</span><br><span class="sub">지주·로봇·반도체장비·유통 · 하락</span></td>
+<td>2026-10-12<br><span class="sub">7,660원 · +25.4%</span></td>
+<td class="num">6,740원<br><span class="up">+0.60%</span></td>
+<td class="num big down">-12.0%</td>
+<td class="num">D+56</td>
+<td class="num down">-20.9%</td>
+<td class="num">9억</td>
+<td>-</td></tr><tr data-search="전진건설로봇 079900 건설기계">
+<td><b>전진건설로봇</b> <span class="code">079900</span><br><span class="sub">건설기계 · 하락/조정</span></td>
+<td>2026-11-10<br><span class="sub">44,750원 · +16.7%</span></td>
+<td class="num">37,550원<br><span class="up">+0.94%</span></td>
+<td class="num big down">-16.1%</td>
+<td class="num">D+35</td>
+<td class="num down">-18.5%</td>
+<td class="num">18억</td>
+<td>상승</td></tr></tbody></table></div></details><details ><summary>바이오·제약 <span>3종목</span></summary>
+<div class="tblwrap"><table><thead><tr><th>종목</th><th>급등 기준일</th><th>현재가</th><th>기준일 대비</th><th>경과</th><th>고점 대비</th><th>거래대금</th><th>월봉</th></tr></thead><tbody><tr data-search="한올바이오파마 009420 제약·바이오신약">
+<td><b>한올바이오파마</b> <span class="code">009420</span><br><span class="sub">제약·바이오신약 · 하락/조정</span></td>
+<td>2026-11-10<br><span class="sub">46,550원 · +23.0%</span></td>
+<td class="num">62,500원<br><span class="up">+0.48%</span></td>
+<td class="num big up">+34.3%</td>
+<td class="num">D+35</td>
+<td class="num down">-8.8%</td>
+<td class="num">186억</td>
+<td>지지</td></tr><tr data-search="삼천당제약 000250 제약·점안제·GLP-1">
+<td><b>삼천당제약</b> <span class="code">000250</span><br><span class="sub">제약·점안제·GLP-1 · 상승 후 눌림</span></td>
+<td>2026-12-30<br><span class="sub">259,000원 · +11.2%</span></td>
+<td class="num">259,000원<br><span class="up">+11.16%</span></td>
+<td class="num big flat">+0.0%</td>
+<td class="num">D+0</td>
+<td class="num down">-2.6%</td>
+<td class="num">1,078억</td>
+<td>지지</td></tr><tr data-search="젬백스 082270 바이오·환경필터">
+<td><b>젬백스</b> <span class="code">082270</span><br><span class="sub">바이오·환경필터 · 하락</span></td>
+<td>2026-12-01<br><span class="sub">13,630원 · +31.3%</span></td>
+<td class="num">9,010원<br><span class="up">+2.50%</span></td>
+<td class="num big down">-33.9%</td>
+<td class="num">D+20</td>
+<td class="num down">-41.7%</td>
+<td class="num">14억</td>
+<td>지지</td></tr></tbody></table></div></details><details ><summary>IT·서비스 <span>3종목</span></summary>
+<div class="tblwrap"><table><thead><tr><th>종목</th><th>급등 기준일</th><th>현재가</th><th>기준일 대비</th><th>경과</th><th>고점 대비</th><th>거래대금</th><th>월봉</th></tr></thead><tbody><tr data-search="케이아이엔엑스 093320 IDC·IX·CDN">
+<td><b>케이아이엔엑스</b> <span class="code">093320</span><br><span class="sub">IDC·IX·CDN · 횡보</span></td>
+<td>2026-10-28<br><span class="sub">156,600원 · +30.1%</span></td>
+<td class="num">176,800원<br><span class="up">+0.23%</span></td>
+<td class="num big up">+12.9%</td>
+<td class="num">D+44</td>
+<td class="num down">-1.9%</td>
+<td class="num">9억</td>
+<td>지지</td></tr><tr data-search="롯데렌탈 089860 렌터카·오토리사이클">
+<td><b>롯데렌탈</b> <span class="code">089860</span><br><span class="sub">렌터카·오토리사이클 · 횡보</span></td>
+<td>2026-11-06<br><span class="sub">58,500원 · +10.2%</span></td>
+<td class="num">58,300원<br><span class="flat">+0.00%</span></td>
+<td class="num big down">-0.3%</td>
+<td class="num">D+37</td>
+<td class="num down">-1.9%</td>
+<td class="num">3억</td>
+<td>상승</td></tr><tr data-search="가비아 079940 클라우드·IDC·보안">
+<td><b>가비아</b> <span class="code">079940</span><br><span class="sub">클라우드·IDC·보안 · 횡보</span></td>
+<td>2026-10-28<br><span class="sub">50,500원 · +24.1%</span></td>
+<td class="num">49,900원<br><span class="up">+0.50%</span></td>
+<td class="num big down">-1.2%</td>
+<td class="num">D+44</td>
+<td class="num down">-5.0%</td>
+<td class="num">2억</td>
+<td>지지</td></tr></tbody></table></div></details><details ><summary>엔터 <span>2종목</span></summary>
+<div class="tblwrap"><table><thead><tr><th>종목</th><th>급등 기준일</th><th>현재가</th><th>기준일 대비</th><th>경과</th><th>고점 대비</th><th>거래대금</th><th>월봉</th></tr></thead><tbody><tr data-search="하이브 352820 엔터·음악 IP">
+<td><b>하이브</b> <span class="code">352820</span><br><span class="sub">엔터·음악 IP · 하락</span></td>
+<td>2026-11-18<br><span class="sub">178,600원 · +16.1%</span></td>
+<td class="num">190,200원<br><span class="up">+8.01%</span></td>
+<td class="num big up">+6.5%</td>
+<td class="num">D+29</td>
+<td class="num down">-3.0%</td>
+<td class="num">605억</td>
+<td>지지</td></tr><tr data-search="디어유 376300 엔터 팬플랫폼">
+<td><b>디어유</b> <span class="code">376300</span><br><span class="sub">엔터 팬플랫폼 · 하락</span></td>
+<td>2026-11-18<br><span class="sub">23,600원 · +24.4%</span></td>
+<td class="num">21,300원<br><span class="up">+5.71%</span></td>
+<td class="num big down">-9.8%</td>
+<td class="num">D+29</td>
+<td class="num down">-12.3%</td>
+<td class="num">15억</td>
+<td>상승</td></tr></tbody></table></div></details><details ><summary>철강 <span>2종목</span></summary>
+<div class="tblwrap"><table><thead><tr><th>종목</th><th>급등 기준일</th><th>현재가</th><th>기준일 대비</th><th>경과</th><th>고점 대비</th><th>거래대금</th><th>월봉</th></tr></thead><tbody><tr data-search="KISCO홀딩스 001940 철강 지주">
+<td><b>KISCO홀딩스</b> <span class="code">001940</span><br><span class="sub">철강 지주 · 횡보</span></td>
+<td>2026-11-02<br><span class="sub">27,750원 · +17.6%</span></td>
+<td class="num">26,250원<br><span class="down">-1.69%</span></td>
+<td class="num big down">-5.4%</td>
+<td class="num">D+41</td>
+<td class="num down">-11.5%</td>
+<td class="num">1억</td>
+<td>상승</td></tr><tr data-search="한국철강 104700 철근·철강">
+<td><b>한국철강</b> <span class="code">104700</span><br><span class="sub">철근·철강 · 하락</span></td>
+<td>2026-11-02<br><span class="sub">12,910원 · +23.8%</span></td>
+<td class="num">10,730원<br><span class="down">-0.65%</span></td>
+<td class="num big down">-16.9%</td>
+<td class="num">D+41</td>
+<td class="num down">-17.5%</td>
+<td class="num">1억</td>
+<td>상승</td></tr></tbody></table></div></details><details ><summary>2차전지·소재 <span>2종목</span></summary>
+<div class="tblwrap"><table><thead><tr><th>종목</th><th>급등 기준일</th><th>현재가</th><th>기준일 대비</th><th>경과</th><th>고점 대비</th><th>거래대금</th><th>월봉</th></tr></thead><tbody><tr data-search="삼아알미늄 006110 알루미늄박">
+<td><b>삼아알미늄</b> <span class="code">006110</span><br><span class="sub">알루미늄박 · 상승 후 눌림</span></td>
+<td>2026-11-27<br><span class="sub">43,300원 · +16.6%</span></td>
+<td class="num">63,500원<br><span class="up">+7.45%</span></td>
+<td class="num big up">+46.6%</td>
+<td class="num">D+22</td>
+<td class="num down">-1.6%</td>
+<td class="num">128억</td>
+<td>지지</td></tr><tr data-search="롯데에너지머티리얼즈 020150 동박(Elecfoil)">
+<td><b>롯데에너지머티리얼즈</b> <span class="code">020150</span><br><span class="sub">동박(Elecfoil) · 상승 후 눌림</span></td>
+<td>2026-10-19<br><span class="sub">58,700원 · +17.8%</span></td>
+<td class="num">51,000원<br><span class="up">+4.19%</span></td>
+<td class="num big down">-13.1%</td>
+<td class="num">D+51</td>
+<td class="num down">-16.0%</td>
+<td class="num">130억</td>
+<td>상승</td></tr></tbody></table></div></details><details ><summary>IT·상사 <span>1종목</span></summary>
+<div class="tblwrap"><table><thead><tr><th>종목</th><th>급등 기준일</th><th>현재가</th><th>기준일 대비</th><th>경과</th><th>고점 대비</th><th>거래대금</th><th>월봉</th></tr></thead><tbody><tr data-search="DB 012030 IT서비스·상사·브랜드">
+<td><b>DB</b> <span class="code">012030</span><br><span class="sub">IT서비스·상사·브랜드 · 상승 후 눌림</span></td>
+<td>2026-12-23<br><span class="sub">2,730원 · +22.1%</span></td>
+<td class="num">2,485원<br><span class="up">+2.26%</span></td>
+<td class="num big down">-9.0%</td>
+<td class="num">D+4</td>
+<td class="num down">-14.6%</td>
+<td class="num">40억</td>
+<td>상승</td></tr></tbody></table></div></details><details ><summary>가전·2차전지 부품 <span>1종목</span></summary>
+<div class="tblwrap"><table><thead><tr><th>종목</th><th>급등 기준일</th><th>현재가</th><th>기준일 대비</th><th>경과</th><th>고점 대비</th><th>거래대금</th><th>월봉</th></tr></thead><tbody><tr data-search="신성델타테크 065350 생활가전·배터리 부품">
+<td><b>신성델타테크</b> <span class="code">065350</span><br><span class="sub">생활가전·배터리 부품 · 상승 후 눌림</span></td>
+<td>2026-12-04<br><span class="sub">42,500원 · +29.8%</span></td>
+<td class="num">36,500원<br><span class="up">+1.25%</span></td>
+<td class="num big down">-14.1%</td>
+<td class="num">D+17</td>
+<td class="num down">-17.2%</td>
+<td class="num">64억</td>
+<td>상승</td></tr></tbody></table></div></details><details ><summary>결제·핀테크 <span>1종목</span></summary>
+<div class="tblwrap"><table><thead><tr><th>종목</th><th>급등 기준일</th><th>현재가</th><th>기준일 대비</th><th>경과</th><th>고점 대비</th><th>거래대금</th><th>월봉</th></tr></thead><tbody><tr data-search="한국정보통신 025770 금융VAN·결제">
+<td><b>한국정보통신</b> <span class="code">025770</span><br><span class="sub">금융VAN·결제 · 상승 후 눌림</span></td>
+<td>2026-12-17<br><span class="sub">11,750원 · +15.8%</span></td>
+<td class="num">10,040원<br><span class="up">+3.51%</span></td>
+<td class="num big down">-14.6%</td>
+<td class="num">D+8</td>
+<td class="num down">-21.2%</td>
+<td class="num">72억</td>
+<td>상승</td></tr></tbody></table></div></details><details ><summary>반도체·에너지 <span>1종목</span></summary>
+<div class="tblwrap"><table><thead><tr><th>종목</th><th>급등 기준일</th><th>현재가</th><th>기준일 대비</th><th>경과</th><th>고점 대비</th><th>거래대금</th><th>월봉</th></tr></thead><tbody><tr data-search="미코 059090 반도체 세정·코팅·SOFC">
+<td><b>미코</b> <span class="code">059090</span><br><span class="sub">반도체 세정·코팅·SOFC · 상승 후 눌림</span></td>
+<td>2026-10-28<br><span class="sub">26,000원 · +17.9%</span></td>
+<td class="num">20,400원<br><span class="down">-1.45%</span></td>
+<td class="num big down">-21.5%</td>
+<td class="num">D+44</td>
+<td class="num down">-23.0%</td>
+<td class="num">55억</td>
+<td>지지</td></tr></tbody></table></div></details><details ><summary>반도체·통신 <span>1종목</span></summary>
+<div class="tblwrap"><table><thead><tr><th>종목</th><th>급등 기준일</th><th>현재가</th><th>기준일 대비</th><th>경과</th><th>고점 대비</th><th>거래대금</th><th>월봉</th></tr></thead><tbody><tr data-search="RF머트리얼즈 327260 RF·광통신 패키지">
+<td><b>RF머트리얼즈</b> <span class="code">327260</span><br><span class="sub">RF·광통신 패키지 · 상승 후 눌림</span></td>
+<td>2026-11-11<br><span class="sub">30,150원 · +16.2%</span></td>
+<td class="num">40,750원<br><span class="up">+1.49%</span></td>
+<td class="num big up">+35.2%</td>
+<td class="num">D+34</td>
+<td class="num down">-4.1%</td>
+<td class="num">135억</td>
+<td>지지</td></tr></tbody></table></div></details><details ><summary>보안·IT <span>1종목</span></summary>
+<div class="tblwrap"><table><thead><tr><th>종목</th><th>급등 기준일</th><th>현재가</th><th>기준일 대비</th><th>경과</th><th>고점 대비</th><th>거래대금</th><th>월봉</th></tr></thead><tbody><tr data-search="엑스게이트 356680 네트워크 보안">
+<td><b>엑스게이트</b> <span class="code">356680</span><br><span class="sub">네트워크 보안 · 상승 후 눌림</span></td>
+<td>2026-12-21<br><span class="sub">32,950원 · +10.9%</span></td>
+<td class="num">26,700원<br><span class="down">-1.66%</span></td>
+<td class="num big down">-19.0%</td>
+<td class="num">D+6</td>
+<td class="num down">-24.5%</td>
+<td class="num">1,571억</td>
+<td>상승</td></tr></tbody></table></div></details><details ><summary>에너지·연료전지 <span>1종목</span></summary>
+<div class="tblwrap"><table><thead><tr><th>종목</th><th>급등 기준일</th><th>현재가</th><th>기준일 대비</th><th>경과</th><th>고점 대비</th><th>거래대금</th><th>월봉</th></tr></thead><tbody><tr data-search="비나텍 126340 슈퍼커패시터·수소연료전지">
+<td><b>비나텍</b> <span class="code">126340</span><br><span class="sub">슈퍼커패시터·수소연료전지 · 상승 후 눌림</span></td>
+<td>2026-12-01<br><span class="sub">123,400원 · +28.3%</span></td>
+<td class="num">103,700원<br><span class="down">-1.24%</span></td>
+<td class="num big down">-16.0%</td>
+<td class="num">D+20</td>
+<td class="num down">-24.1%</td>
+<td class="num">99억</td>
+<td>상승</td></tr></tbody></table></div></details><details ><summary>우주항공·소재 <span>1종목</span></summary>
+<div class="tblwrap"><table><thead><tr><th>종목</th><th>급등 기준일</th><th>현재가</th><th>기준일 대비</th><th>경과</th><th>고점 대비</th><th>거래대금</th><th>월봉</th></tr></thead><tbody><tr data-search="스피어 347700 우주항공 특수합금">
+<td><b>스피어</b> <span class="code">347700</span><br><span class="sub">우주항공 특수합금 · 상승 후 눌림</span></td>
+<td>2026-12-29<br><span class="sub">31,550원 · +25.2%</span></td>
+<td class="num">31,600원<br><span class="up">+1.12%</span></td>
+<td class="num big up">+0.2%</td>
+<td class="num">D+1</td>
+<td class="num down">-3.5%</td>
+<td class="num">740억</td>
+<td>상승</td></tr></tbody></table></div></details><details ><summary>전력·전선 <span>1종목</span></summary>
+<div class="tblwrap"><table><thead><tr><th>종목</th><th>급등 기준일</th><th>현재가</th><th>기준일 대비</th><th>경과</th><th>고점 대비</th><th>거래대금</th><th>월봉</th></tr></thead><tbody><tr data-search="가온전선 000500 전력·통신케이블">
+<td><b>가온전선</b> <span class="code">000500</span><br><span class="sub">전력·통신케이블 · 상승 후 눌림</span></td>
+<td>2026-11-30<br><span class="sub">242,000원 · +15.8%</span></td>
+<td class="num">233,000원<br><span class="down">-0.21%</span></td>
+<td class="num big down">-3.7%</td>
+<td class="num">D+21</td>
+<td class="num down">-18.2%</td>
+<td class="num">77억</td>
+<td>상승</td></tr></tbody></table></div></details><details ><summary>전자재료·2차전지 <span>1종목</span></summary>
+<div class="tblwrap"><table><thead><tr><th>종목</th><th>급등 기준일</th><th>현재가</th><th>기준일 대비</th><th>경과</th><th>고점 대비</th><th>거래대금</th><th>월봉</th></tr></thead><tbody><tr data-search="대주전자재료 078600 전자재료·음극재">
+<td><b>대주전자재료</b> <span class="code">078600</span><br><span class="sub">전자재료·음극재 · 상승 후 눌림</span></td>
+<td>2026-11-11<br><span class="sub">92,700원 · +16.3%</span></td>
+<td class="num">120,400원<br><span class="up">+4.70%</span></td>
+<td class="num big up">+29.9%</td>
+<td class="num">D+34</td>
+<td class="num down">-2.2%</td>
+<td class="num">533억</td>
+<td>상승</td></tr></tbody></table></div></details><details ><summary>해운·물류 <span>1종목</span></summary>
+<div class="tblwrap"><table><thead><tr><th>종목</th><th>급등 기준일</th><th>현재가</th><th>기준일 대비</th><th>경과</th><th>고점 대비</th><th>거래대금</th><th>월봉</th></tr></thead><tbody><tr data-search="팬오션 028670 벌크·탱커 해운">
+<td><b>팬오션</b> <span class="code">028670</span><br><span class="sub">벌크·탱커 해운 · 상승 후 눌림</span></td>
+<td>2026-10-14<br><span class="sub">7,230원 · +10.2%</span></td>
+<td class="num">5,860원<br><span class="up">+9.94%</span></td>
+<td class="num big down">-18.9%</td>
+<td class="num">D+54</td>
+<td class="num down">-25.2%</td>
+<td class="num">218억</td>
+<td>지지</td></tr></tbody></table></div></details></section>
+
+<section id="breakouts"><h2>🎯 120선 재돌파 추적</h2>
+<p class="sub">게임조아 차트동화: 바닥 횡보 → 5·20선 수렴 → 대량 거래량으로 120선 첫 돌파 → 하락 → 재돌파 가설 · 적자·유보율 부족·관리종목은 패스</p>
+<div class="tblwrap"><table><thead><tr><th>종목</th><th>단계</th><th>종가</th><th>첫 돌파일</th><th>돌파일 대비</th><th>경과</th><th>120선 거리</th><th>거래량</th><th>제외 판정</th></tr></thead>
+<tbody><tr data-search="포스코퓨처엠 003670" class="">
+<td><b>포스코퓨처엠</b> <span class="code">003670</span></td><td><span class="badge good">첫 돌파</span></td>
+<td class="num">185,100원<br><span class="up">+3.06%</span></td>
+<td>2026-12-29<br><span class="sub">177,900원</span></td><td class="num big up">+4.0%</td>
+<td class="num">D+1</td><td class="num up">+9.1%</td><td class="num">1.40배</td>
+<td>통과</td></tr><tr data-search="로보티즈 108490" class="">
+<td><b>로보티즈</b> <span class="code">108490</span></td><td><span class="badge good">첫 돌파 후 유지</span></td>
+<td class="num">289,000원<br><span class="up">+0.35%</span></td>
+<td>2026-11-24<br><span class="sub">281,500원</span></td><td class="num big up">+2.7%</td>
+<td class="num">D+25</td><td class="num up">+12.6%</td><td class="num">0.91배</td>
+<td>통과</td></tr><tr data-search="한국정보통신 025770" class="">
+<td><b>한국정보통신</b> <span class="code">025770</span></td><td><span class="badge good">첫 돌파 후 유지</span></td>
+<td class="num">10,040원<br><span class="up">+3.51%</span></td>
+<td>2026-11-30<br><span class="sub">7,830원</span></td><td class="num big up">+28.2%</td>
+<td class="num">D+21</td><td class="num up">+22.8%</td><td class="num">0.21배</td>
+<td>통과</td></tr><tr data-search="KH바텍 060720" class="">
+<td><b>KH바텍</b> <span class="code">060720</span></td><td><span class="badge good">첫 돌파 후 유지</span></td>
+<td class="num">21,150원<br><span class="up">+1.93%</span></td>
+<td>2026-11-24<br><span class="sub">12,190원</span></td><td class="num big up">+73.5%</td>
+<td class="num">D+25</td><td class="num up">+78.7%</td><td class="num">1.13배</td>
+<td>통과</td></tr><tr data-search="KISCO홀딩스 001940" class="excluded-row">
+<td><b>KISCO홀딩스</b> <span class="code">001940</span></td><td><span class="badge bad">돌파 후 하락</span></td>
+<td class="num">26,250원<br><span class="down">-1.69%</span></td>
+<td>2026-11-02<br><span class="sub">27,750원</span></td><td class="num big down">-5.4%</td>
+<td class="num">D+41</td><td class="num down">-0.8%</td><td class="num">1.05배</td>
+<td>적자기업 (최근 연도 적자)</td></tr><tr data-search="삼성SDI 006400" class="excluded-row">
+<td><b>삼성SDI</b> <span class="code">006400</span></td><td><span class="badge bad">재돌파 임박</span></td>
+<td class="num">472,000원<br><span class="up">+0.32%</span></td>
+<td>2026-11-04<br><span class="sub">550,000원</span></td><td class="num big down">-14.2%</td>
+<td class="num">D+39</td><td class="num down">-2.8%</td><td class="num">0.79배</td>
+<td>적자기업 (최근 연도 적자)</td></tr><tr data-search="한국철강 104700" class="excluded-row">
+<td><b>한국철강</b> <span class="code">104700</span></td><td><span class="badge bad">첫 돌파 후 유지</span></td>
+<td class="num">10,730원<br><span class="down">-0.65%</span></td>
+<td>2026-10-27<br><span class="sub">9,700원</span></td><td class="num big up">+10.6%</td>
+<td class="num">D+45</td><td class="num up">+3.6%</td><td class="num">0.83배</td>
+<td>적자기업 (최근 연도 적자)</td></tr><tr data-search="에어부산 298690" class="excluded-row">
+<td><b>에어부산</b> <span class="code">298690</span></td><td><span class="badge bad">첫 돌파 후 유지</span></td>
+<td class="num">1,918원<br><span class="down">-1.49%</span></td>
+<td>2026-11-09<br><span class="sub">1,617원</span></td><td class="num big up">+18.6%</td>
+<td class="num">D+36</td><td class="num up">+16.2%</td><td class="num">0.22배</td>
+<td>적자기업 · 유보율 37.4%</td></tr><tr data-search="삼성에피스홀딩스 0126Z0" class="excluded-row">
+<td><b>삼성에피스홀딩스</b> <span class="code">0126Z0</span></td><td><span class="badge bad">첫 돌파 후 유지</span></td>
+<td class="num">490,000원<br><span class="up">+7.93%</span></td>
+<td>2026-12-22<br><span class="sub">405,500원</span></td><td class="num big up">+20.8%</td>
+<td class="num">D+5</td><td class="num up">+34.7%</td><td class="num">3.31배</td>
+<td>적자기업 (최근 연도 적자)</td></tr></tbody></table></div>
+<p class="sub">투자주의환기 여부와 대주주 지분은 조회 경로가 없어 미확인입니다.</p></section>
+
+<section id="credit"><h2>⚠️ 신용 경고등</h2><p class="sub">신용잔고 순증 상위 (부분 리스트 · 2026-12-01~10) — 급증은 반대매매 리스크</p>
+<div class="credits"><div class="credit"><b>로보티즈</b> <span class="code">108490</span><div class="credit-amt">+302억 1,800만원</div><div class="sub">2026-12-01~10 순증 · 파이낸셜뉴스/코스콤 CHECK</div></div><div class="credit"><b>레인보우로보틱스</b> <span class="code">277810</span><div class="credit-amt">+228억 4,700만원</div><div class="sub">2026-12-01~10 순증 · 파이낸셜뉴스/코스콤 CHECK</div></div><div class="credit"><b>삼현</b> <span class="code">437730</span><div class="credit-amt">+186억 9,000만원</div><div class="sub">2026-12-01~10 순증 · 파이낸셜뉴스/코스콤 CHECK</div></div></div></section>
+
+<footer>기준일 2026-12-30 종가 · 출처: 네이버 증권, 인포스탁데일리 '[1230마감체크]' https://www.infostockdaily.co.kr/news/articleView.html?idxno=219691<br>
+이 페이지는 추적 기록용이며 매수·매도 판단은 포함하지 않습니다.</footer>
+</div>
+<script>
+document.getElementById('q').addEventListener('input',function(){
+  var q=this.value.trim().toLowerCase();
+  document.querySelectorAll('[data-search]').forEach(function(el){
+    el.style.display=(!q||el.dataset.search.toLowerCase().includes(q))?'':'none';
+  });
+  if(q)document.querySelectorAll('details').forEach(function(d){d.open=true});
+});
+</script></body></html>
