@@ -63,8 +63,10 @@ footer{color:#94a3b8;font-size:13px;padding:24px 0 40px}
 <div><b>해운</b><br>팬오션 +10.13% · 대한해운 +4.29% · HMM +4.22%</div>
 <div><b>엔터</b><br>JYP Ent. +9.67% · 와이지엔터테인먼트 +6.78% · 에스엠 +6.48%</div>
 </div></header>
-<nav><a href="#board">종목 벽면</a><a href="#themes">테마 레이더</a><a href="#bigdays">급등 추적</a><a href="#breakouts">120선 재돌파</a><a href="#credit">신용 경고등</a>
+<nav><a href="#us">미 증시 테마</a><a href="#board">종목 벽면</a><a href="#themes">테마 레이더</a><a href="#bigdays">급등 추적</a><a href="#breakouts">120선 재돌파</a><a href="#credit">신용 경고등</a>
 <input type="search" id="q" placeholder="종목명·코드 검색"></nav>
+
+<section id="us"><h2>🇺🇸 미 증시 테마 분석</h2><p class="sub" id="us-asof">데이터 준비 중</p><div id="us-body"><p class="sub">데이터 준비 중</p></div></section>
 
 <section id="board"><h2>🧱 종목 벽면</h2><p class="sub">바닥눌림 분류 · 2026-12-30 종가 · 월봉은 직전 완성 월봉(2026-11) 기준</p>
 <div class="board"><div class="col"><h3 style="--c:#ffb020">눌림 대기 <span>1</span></h3><div class="cards"><article class="stock" data-search="쏠리드 050890">
@@ -1272,4 +1274,31 @@ fetch('data.json',{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r
   var a=document.getElementById('data-asof');
   if(a&&d.asOf)a.textContent=d.asOf+' 종가';
 }).catch(function(){/* data.json 없으면 정적 값 유지 */});
+// 미 증시 테마 분석 (data-us.json, 매일 아침 보고 때 갱신)
+fetch('data-us.json',{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){
+  function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  function pct(v){return (v>0?'+':'')+Number(v).toFixed(2)+'%'}
+  function cls(v){return v>0?'up':(v<0?'down':'flat')}
+  var h='';
+  if(d.conclusion)h+='<div class="hot"><div><b>결론</b><br>'+esc(d.conclusion)+'</div></div>';
+  if(d.indices&&d.indices.length){
+    h+='<div class="indices">'+d.indices.map(function(i){
+      return '<div class="index"><div class="sub">'+esc(i.name)+'</div><div class="v '+cls(i.change)+'" style="font-size:26px">'+pct(i.change)+'</div></div>';
+    }).join('')+'</div>';
+  }
+  if(d.themes&&d.themes.length){
+    h+='<div class="tblwrap"><table><thead><tr><th>테마</th><th>방향</th><th>대표 종목 등락률</th><th>메모</th></tr></thead><tbody>'+
+      d.themes.map(function(t){
+        var dc=t.direction==='강세'?'up':(t.direction==='약세'?'down':'flat');
+        return '<tr><td><b>'+esc(t.name)+'</b></td><td class="'+dc+'"><b>'+esc(t.direction)+'</b></td><td>'+esc(t.stocks||'-')+'</td><td>'+esc(t.note||'')+'</td></tr>';
+      }).join('')+'</tbody></table></div>';
+  }
+  if(d.catalysts&&d.catalysts.length){
+    h+='<p class="meta" style="font-size:15px"><b>뉴스 촉매</b><br>'+d.catalysts.map(function(c){return '· '+esc(c)}).join('<br>')+'</p>';
+  }
+  if(d.koreaLink)h+='<p class="meta" style="font-size:15px"><b>국내 연결</b><br>'+esc(d.koreaLink)+'</p>';
+  if(d.source)h+='<p class="sub">출처: '+esc(d.source)+'</p>';
+  document.getElementById('us-body').innerHTML=h||'<p class="sub">데이터 준비 중</p>';
+  if(d.asOf)document.getElementById('us-asof').textContent=d.asOf+' 기준 · 매일 아침 8시 보고와 함께 갱신';
+}).catch(function(){/* data-us.json 없으면 '데이터 준비 중' 유지 */});
 </script></body></html>
